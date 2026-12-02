@@ -1,4 +1,177 @@
 (function () {
+    // Premium Brand Identity Splash Animation (Actual YRS Infotech Logo Geometry -> Seamless Header Dock)
+    if (!document.getElementById('yrsSplash')) {
+        const splash = document.createElement('div');
+        splash.id = 'yrsSplash';
+        splash.className = 'yrs-splash';
+        splash.setAttribute('role', 'status');
+        splash.setAttribute('aria-label', 'YRS Infotech');
+        splash.innerHTML = `
+            <div class="yrs-splash-backdrop" aria-hidden="true">
+                <div class="yrs-splash-grid"></div>
+                <div class="yrs-splash-orb yrs-splash-orb-blue"></div>
+                <div class="yrs-splash-orb yrs-splash-orb-red"></div>
+                <div class="yrs-splash-orb yrs-splash-orb-gold"></div>
+                <span class="yrs-splash-corner tl"></span>
+                <span class="yrs-splash-corner tr"></span>
+                <span class="yrs-splash-corner bl"></span>
+                <span class="yrs-splash-corner br"></span>
+            </div>
+
+            <div class="yrs-splash-stage" id="yrsSplashStage">
+                <svg id="yrsSplashLogoSvg" class="yrs-logo-formation-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 728 304" width="728" height="304" role="img" aria-label="YRS Infotech">
+                    <defs>
+                        <!-- Exact geometric clip regions mapped onto the official 728x304 YRS Infotech logo -->
+                        <clipPath id="yrsClipTopRed">
+                            <polygon points="0,0 352,0 291,36 60,36" />
+                        </clipPath>
+                        <clipPath id="yrsClipLeftBlue">
+                            <polygon points="0,0 60,36 175,235 175,304 0,304" />
+                        </clipPath>
+                        <clipPath id="yrsClipRightGold">
+                            <path fill-rule="evenodd" d="M 352 0 L 352 304 L 175 304 L 175 235 L 291 36 Z M 115 38 L 405 38 L 405 196 L 115 196 Z" />
+                        </clipPath>
+                        <clipPath id="yrsClipYrsText">
+                            <rect x="115" y="38" width="290" height="158" />
+                        </clipPath>
+                        <clipPath id="yrsClipInfotechText">
+                            <rect x="408" y="0" width="320" height="304" />
+                        </clipPath>
+                    </defs>
+
+                    <!-- Scene 1: Subtle Geometric Triangular Outlines -->
+                    <polygon class="yrs-guide-outline" stroke="#e5231b" points="4,2 348,2 290,36 60,36" />
+                    <polygon class="yrs-guide-outline" stroke="#232c7d" points="4,2 60,36 174,234 174,300" />
+                    <polygon class="yrs-guide-outline" stroke="#ea9d16" points="348,2 290,36 176,234 176,300" />
+
+                    <!-- Scene 2: Three-Colour Geometric Formation (Original Logo Artwork) -->
+                    <g class="yrs-part-red" clip-path="url(#yrsClipTopRed)">
+                        <image href="assets/img/logo/yrs-infotech-chennai-logo.svg" x="0" y="0" width="728" height="304" preserveAspectRatio="xMidYMid meet" />
+                    </g>
+                    <g class="yrs-part-blue" clip-path="url(#yrsClipLeftBlue)">
+                        <image href="assets/img/logo/yrs-infotech-chennai-logo.svg" x="0" y="0" width="728" height="304" preserveAspectRatio="xMidYMid meet" />
+                    </g>
+                    <g class="yrs-part-gold" clip-path="url(#yrsClipRightGold)">
+                        <image href="assets/img/logo/yrs-infotech-chennai-logo.svg" x="0" y="0" width="728" height="304" preserveAspectRatio="xMidYMid meet" />
+                    </g>
+
+                    <!-- Scene 3: Red 'YRS' Lettering Reveal -->
+                    <g class="yrs-part-yrs" clip-path="url(#yrsClipYrsText)">
+                        <image href="assets/img/logo/yrs-infotech-chennai-logo.svg" x="0" y="0" width="728" height="304" preserveAspectRatio="xMidYMid meet" />
+                    </g>
+
+                    <!-- Scene 4: Navy-Blue 'Infotech' Lettering Left-to-Right Reveal -->
+                    <g class="yrs-part-infotech" clip-path="url(#yrsClipInfotechText)">
+                        <image href="assets/img/logo/yrs-infotech-chennai-logo.svg" x="0" y="0" width="728" height="304" preserveAspectRatio="xMidYMid meet" />
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Subtle Studio Caption & Sleek Continuous Hairline -->
+            <div class="yrs-splash-footer" aria-hidden="true">
+                <p class="yrs-splash-caption">Chennai · Built to Convert</p>
+                <div class="yrs-splash-line-track">
+                    <div class="yrs-splash-line-fill"></div>
+                </div>
+            </div>
+        `;
+        document.body.prepend(splash);
+
+        const stage = splash.querySelector('#yrsSplashStage');
+        const logoSvg = splash.querySelector('#yrsSplashLogoSvg');
+        let startedDock = false;
+        let finished = false;
+
+        const revealHeaderLogoAndCleanup = () => {
+            if (finished) return;
+            finished = true;
+            const navLogo = document.querySelector('#siteHeader .brand-logo');
+            if (navLogo) {
+                navLogo.style.transition = 'none';
+                navLogo.style.opacity = '1';
+                requestAnimationFrame(() => {
+                    navLogo.style.opacity = '';
+                    navLogo.style.transition = '';
+                });
+            }
+            splash.remove();
+        };
+
+        // Scene 5: Hold completed logo briefly, then scale & glide cleanly into #siteHeader .brand-logo
+        const dockLogoIntoHeader = () => {
+            if (startedDock || finished) return;
+            startedDock = true;
+            splash.classList.add('is-docking');
+
+            const navLogo = document.querySelector('#siteHeader .brand-logo');
+            if (navLogo) {
+                navLogo.style.transition = 'none';
+                navLogo.style.opacity = '0';
+            }
+
+            requestAnimationFrame(() => {
+                if (navLogo && logoSvg && stage && typeof stage.animate === 'function') {
+                    const fromRect = logoSvg.getBoundingClientRect();
+                    const toRect = navLogo.getBoundingClientRect();
+
+                    if (fromRect.width > 0 && toRect.width > 0) {
+                        const fromCx = fromRect.left + fromRect.width / 2;
+                        const fromCy = fromRect.top + fromRect.height / 2;
+                        const toCx = toRect.left + toRect.width / 2;
+                        const toCy = toRect.top + toRect.height / 2;
+
+                        const dx = toCx - fromCx;
+                        const dy = toCy - fromCy;
+                        const scale = toRect.height / fromRect.height;
+
+                        const anim = stage.animate(
+                            [
+                                { transform: 'translate3d(0px, 0px, 0) scale(1)' },
+                                { transform: `translate3d(${dx}px, ${dy}px, 0) scale(${scale})` }
+                            ],
+                            {
+                                duration: 680,
+                                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                                fill: 'forwards'
+                            }
+                        );
+
+                        anim.onfinish = revealHeaderLogoAndCleanup;
+                        setTimeout(revealHeaderLogoAndCleanup, 740);
+                        return;
+                    }
+                }
+                splash.classList.add('is-hidden');
+                setTimeout(revealHeaderLogoAndCleanup, 320);
+            });
+        };
+
+        const navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        const isReload = navEntry ? navEntry.type === 'reload' : false;
+        const alreadySeen = !isReload && sessionStorage.getItem('yrs_splash_seen') === '1';
+        sessionStorage.setItem('yrs_splash_seen', '1');
+
+        if (alreadySeen) {
+            splash.classList.add('is-repeat');
+        }
+        // Reload/first visit (0.78x rate): Infotech finishes at ~1.90s -> docks at 2.25s; repeat navigation (0.56x rate): finishes at ~1.37s -> docks at 1.62s
+        const dockDelay = alreadySeen ? 1620 : 2250;
+
+        if (document.readyState === 'complete') {
+            setTimeout(dockLogoIntoHeader, dockDelay);
+        } else {
+            window.addEventListener('load', () => {
+                setTimeout(dockLogoIntoHeader, dockDelay);
+            }, { once: true });
+        }
+
+        // Reliable fallback if an external asset stalls
+        setTimeout(dockLogoIntoHeader, dockDelay + 800);
+        splash.addEventListener('click', dockLogoIntoHeader);
+    }
+})();
+
+(function () {
     const D = window.YRS_DATA || {};
     const activePage = document.body.dataset.page || 'home';
     const navCls = key => activePage === key ? 'nav-link active' : 'nav-link';
@@ -10,12 +183,12 @@
         <header id="siteHeader" class="topbar">
             <div class="container-yrs h-[90px] flex justify-between items-center">
                 <a href="index.html" class="flex items-center gap-3" aria-label="YRS Infotech home">
-                    <img src="assets/img/logo/YRS Logo.svg"
+                    <img src="assets/img/logo/yrs-infotech-chennai-logo.svg"
                          onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20650%20220%22%20width%3D%22650%22%20height%3D%22220%22%20fill%3D%22none%22%3E%0A%20%20%3C%21--%20Exact%20Beveled%203-Color%20Inverted%20Triangle%20Emblem%20matching%20YRS%20Infotech%20brand%20mark%20--%3E%0A%20%20%3Cg%20transform%3D%22translate%288%2C%208%29%20scale%280.60%29%22%3E%0A%20%20%20%20%3C%21--%20Top%20Red%20Bevel%20Trapezoid%20--%3E%0A%20%20%20%20%3Cpolygon%20points%3D%220%2C0%20380%2C0%20297%2C48%2083%2C48%22%20fill%3D%22%23e5231b%22/%3E%0A%20%20%20%20%3C%21--%20Left%20Navy%20Blue%20Bevel%20Trapezoid%20--%3E%0A%20%20%20%20%3Cpolygon%20points%3D%220%2C0%2083%2C48%20190%2C233%20190%2C329%22%20fill%3D%22%23232c7d%22/%3E%0A%20%20%20%20%3C%21--%20Right%20Amber-Gold%20Bevel%20Trapezoid%20%28Upper%20segment%20above%20YRS%29%20--%3E%0A%20%20%20%20%3Cpolygon%20points%3D%22380%2C0%20297%2C48%20274%2C88%20329%2C88%22%20fill%3D%22%23ea9d16%22/%3E%0A%20%20%20%20%3C%21--%20Right%20Amber-Gold%20Bevel%20Trapezoid%20%28Lower%20segment%20below%20YRS%29%20--%3E%0A%20%20%20%20%3Cpolygon%20points%3D%22212%2C195%20267%2C195%20190%2C329%20190%2C233%22%20fill%3D%22%23ea9d16%22/%3E%0A%20%20%20%20%3C%21--%20Bold%20Red%20YRS%20Breaking%20Through%20Right%20Edge%20--%3E%0A%20%20%20%20%3Ctext%20x%3D%22128%22%20y%3D%22186%22%20font-family%3D%22Arial%20Black%2C%20%27Plus%20Jakarta%20Sans%27%2C%20Impact%2C%20sans-serif%22%20font-weight%3D%22900%22%20font-size%3D%22132%22%20letter-spacing%3D%22-3%22%20fill%3D%22%23e5231b%22%3EYRS%3C/text%3E%0A%20%20%3C/g%3E%0A%20%20%3C%21--%20Navy%20Blue%20%27Infotech%27%20Wordmark%20beside%20emblem%20--%3E%0A%20%20%3Ctext%20x%3D%22284%22%20y%3D%22130%22%20font-family%3D%22%27Plus%20Jakarta%20Sans%27%2C%20Arial%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2268%22%20letter-spacing%3D%22-1.5%22%20fill%3D%22%23232c7d%22%3EInfotech%3C/text%3E%0A%3C/svg%3E';"
                          alt="YRS Infotech" class="brand-logo">
                 </a>
 
-                <nav class="hidden lg:flex gap-9 items-center" aria-label="Primary">
+                <nav class="hidden lg:flex gap-7 xl:gap-9 items-center whitespace-nowrap" aria-label="Primary">
                     <a href="index.html" class="${navCls('home')}">Home</a>
                     <a href="services.html" class="${navCls('services')}">Services</a>
                     <a href="our-works.html" class="${navCls('our-works')}">Our Works</a>
@@ -34,7 +207,7 @@
         <div id="mobileOverlay" class="overlay fixed inset-0 bg-slate-900/40 z-50 lg:hidden" onclick="closeMobileMenu()"></div>
         <aside id="mobileDrawer" class="drawer fixed top-0 right-0 h-full w-80 max-w-[85vw] bg-white z-50 lg:hidden shadow-2xl border-l border-slate-200 overflow-y-auto" aria-label="Mobile navigation">
             <div class="flex justify-between items-center p-5 border-b border-slate-200">
-                <img src="assets/img/logo/YRS Logo.svg"
+                <img src="assets/img/logo/yrs-infotech-chennai-logo.svg"
                      onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20650%20220%22%20width%3D%22650%22%20height%3D%22220%22%20fill%3D%22none%22%3E%0A%20%20%3C%21--%20Exact%20Beveled%203-Color%20Inverted%20Triangle%20Emblem%20matching%20YRS%20Infotech%20brand%20mark%20--%3E%0A%20%20%3Cg%20transform%3D%22translate%288%2C%208%29%20scale%280.60%29%22%3E%0A%20%20%20%20%3C%21--%20Top%20Red%20Bevel%20Trapezoid%20--%3E%0A%20%20%20%20%3Cpolygon%20points%3D%220%2C0%20380%2C0%20297%2C48%2083%2C48%22%20fill%3D%22%23e5231b%22/%3E%0A%20%20%20%20%3C%21--%20Left%20Navy%20Blue%20Bevel%20Trapezoid%20--%3E%0A%20%20%20%20%3Cpolygon%20points%3D%220%2C0%2083%2C48%20190%2C233%20190%2C329%22%20fill%3D%22%23232c7d%22/%3E%0A%20%20%20%20%3C%21--%20Right%20Amber-Gold%20Bevel%20Trapezoid%20%28Upper%20segment%20above%20YRS%29%20--%3E%0A%20%20%20%20%3Cpolygon%20points%3D%22380%2C0%20297%2C48%20274%2C88%20329%2C88%22%20fill%3D%22%23ea9d16%22/%3E%0A%20%20%20%20%3C%21--%20Right%20Amber-Gold%20Bevel%20Trapezoid%20%28Lower%20segment%20below%20YRS%29%20--%3E%0A%20%20%20%20%3Cpolygon%20points%3D%22212%2C195%20267%2C195%20190%2C329%20190%2C233%22%20fill%3D%22%23ea9d16%22/%3E%0A%20%20%20%20%3C%21--%20Bold%20Red%20YRS%20Breaking%20Through%20Right%20Edge%20--%3E%0A%20%20%20%20%3Ctext%20x%3D%22128%22%20y%3D%22186%22%20font-family%3D%22Arial%20Black%2C%20%27Plus%20Jakarta%20Sans%27%2C%20Impact%2C%20sans-serif%22%20font-weight%3D%22900%22%20font-size%3D%22132%22%20letter-spacing%3D%22-3%22%20fill%3D%22%23e5231b%22%3EYRS%3C/text%3E%0A%20%20%3C/g%3E%0A%20%20%3C%21--%20Navy%20Blue%20%27Infotech%27%20Wordmark%20beside%20emblem%20--%3E%0A%20%20%3Ctext%20x%3D%22284%22%20y%3D%22130%22%20font-family%3D%22%27Plus%20Jakarta%20Sans%27%2C%20Arial%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2268%22%20letter-spacing%3D%22-1.5%22%20fill%3D%22%23232c7d%22%3EInfotech%3C/text%3E%0A%3C/svg%3E';"
                      alt="YRS Infotech" class="h-12 w-auto">
                 <button onclick="closeMobileMenu()" class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-[#fff1f2] hover:text-[#ea384c] text-slate-700 transition" aria-label="Close navigation">
@@ -61,7 +234,7 @@
                     <!-- Brand & Both Chennai Office Addresses (5 Cols on Desktop) -->
                     <div class="lg:col-span-5 flex flex-col justify-between gap-4">
                         <a href="index.html" class="footer-logo-glass self-start shrink-0" aria-label="YRS Infotech home">
-                            <img src="assets/img/logo/YRS Logo.svg"
+                            <img src="assets/img/logo/yrs-infotech-chennai-logo.svg"
                                  alt="YRS Infotech" class="footer-logo-clear">
                         </a>
                         <div class="grid sm:grid-cols-2 gap-3 text-sm">
@@ -73,9 +246,9 @@
                             </div>
                             <div class="bg-white/5 border border-white/10 rounded-xl p-3">
                                 <p class="font-bold text-white uppercase tracking-wider text-xs mb-1">
-                                    <i class="fas fa-building text-[#ea384c] mr-1.5"></i>Branch Office · Saidapet
+                                    <i class="fas fa-building text-[#ea384c] mr-1.5"></i>Branch Office · West Mambalam
                                 </p>
-                                <p class="text-slate-300 leading-relaxed">20, Annamalai Nagar 3rd St, Ethiraj Nagar, Saidapet, Chennai 600033</p>
+                                <p class="text-slate-300 leading-relaxed">20, Annamalai Nagar 3rd St, Ethiraj Nagar, West Mambalam, Chennai 600033</p>
                             </div>
                         </div>
                     </div>
@@ -100,8 +273,8 @@
                         <h4 class="text-white font-bold text-sm sm:text-base uppercase tracking-[0.14em] mb-4">Connect</h4>
                         <div class="flex flex-wrap lg:flex-col items-center lg:items-start justify-between gap-3.5">
                             <ul class="space-y-2.5 text-sm sm:text-base">
-                                <li><a class="footer-link !text-base sm:!text-[17px]" href="mailto:admin@yrsinfotech.com">admin@yrsinfotech.com</a></li>
-                                <li><a class="footer-link !text-base sm:!text-[17px]" href="tel:+919840046168">+91 98400 46168</a></li>
+                                <li><a class="footer-link" href="mailto:admin@yrsinfotech.com">admin@yrsinfotech.com</a></li>
+                                <li><a class="footer-link" href="tel:+919840046168">+91 98400 46168</a></li>
                             </ul>
                             <div class="flex gap-2 shrink-0">
                                 <a href="https://www.facebook.com/profile.php?id=61575268995037" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-white/10 border border-white/20 hover:bg-[#ea384c] hover:border-[#ea384c] text-white flex items-center justify-center transition" aria-label="Facebook"><i class="fab fa-facebook-f text-xs"></i></a>
@@ -116,7 +289,7 @@
                 <!-- Compact Copyright Bar with right clearance so floating buttons never overlap -->
                 <div class="pt-4 pr-16 lg:pr-20 flex flex-row justify-between items-center gap-2 text-sm text-slate-200">
                     <p>© 2026 YRS Infotech Pvt. Ltd.</p>
-                    <a href="#top" class="footer-link !text-xs shrink-0">Back to top ↑</a>
+                    <a href="#top" class="footer-link text-xs shrink-0">Back to top ↑</a>
                 </div>
             </div>
         </footer>
@@ -161,7 +334,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1" for="ps">Service needed</label>
-                        <select id="ps" name="service" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-[#ea384c]">
+                        <select id="ps" name="service" class="w-full pl-3.5 pr-11 py-2.5 border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-[#ea384c]">
                             <option value="">Choose a service</option>
                             ${(D.SERVICES || []).map(s => `<option>${s.title}</option>`).join('')}
                         </select>

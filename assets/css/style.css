@@ -1,3 +1,4 @@
+/* ==================== VIEWZ TYPOGRAPHY SYSTEM (GOOGLE FONTS CDN · ZERO MISSING LOCAL FILES) ==================== */
 :root {
     --blue: #172b75;
     --blue-deep: #0e1c54;
@@ -14,10 +15,49 @@
     --text-muted: #475569;
     --border: #e2e8f0;
     --border-strong: #cbd5e1;
-    --font-display: 'Sora', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    --font-accent: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    --font-ui: 'Sora', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+    /* Mandatory Pairing: Zalando Sans Expanded Headings + Inter Body & UI + Tamil Fallback */
+    --font-heading: 'Zalando Sans Expanded', 'Noto Sans Tamil', Arial, sans-serif;
+    --font-body: 'Inter', 'Noto Sans Tamil', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-display: var(--font-heading);
+    --font-accent: var(--font-heading);
+    --font-ui: var(--font-body);
+
+    /* Fluid Typography Scale (H1 68px, H2 48px, H3 30px unchanged; Service 24px; Inter body scale refined) */
+    --text-h1: clamp(2.5rem, 4.35vw, 4.25rem);        /* 40px mobile -> 52px tablet -> 68px desktop */
+    --text-h2: clamp(2rem, 3.1vw, 3rem);              /* 32px mobile -> 40px tablet -> 48px desktop */
+    --text-h3: clamp(1.4375rem, 1.95vw, 1.875rem);    /* 23px mobile -> 26px tablet -> 30px desktop */
+    --text-service: clamp(1.25rem, 1.6vw, 1.5rem);    /* 20px mobile -> 24px desktop */
+    --text-card: clamp(1.15rem, 1.35vw, 1.25rem);     /* 20px desktop */
+    --text-body: clamp(1rem, 1.15vw, 1.125rem);       /* 16px mobile -> 18px desktop */
+    --text-section-desc: clamp(0.96875rem, 1.08vw, 1.0625rem); /* 15.5px mobile -> 17px desktop */
+    --text-card-desc: clamp(0.9375rem, 1.02vw, 1rem); /* 15px mobile -> 16px desktop */
+    --text-supporting: 0.9375rem;                     /* 15px footer text & form labels */
+    --text-stat-label: 0.875rem;                      /* 14px statistics labels */
+    --text-nav: clamp(0.96875rem, 1vw, 1rem);         /* 15.5px mobile -> 16px desktop navigation */
+    --text-button: clamp(0.96875rem, 1vw, 1rem);      /* 15.5px mobile -> 16px desktop button text */
+    --text-input: 1rem;                               /* 16px form inputs */
+    --text-stat: clamp(1.85rem, 4.8vw, 2.75rem);      /* 30px mobile -> 44px desktop */
+    --text-label: 0.8125rem;                          /* 13px small labels & captions */
+
+    /* Weight Hierarchy */
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+    --weight-bold: 700;
+
+    /* Line Heights & Letter Spacing */
+    --leading-h1: 1.1;
+    --leading-h2: 1.15;
+    --leading-h3: 1.25;
+    --leading-body: 1.65;
+    --leading-nav: 1.5;
+    --leading-button: 1.25;
+
+    --tracking-h1: -0.035em;
+    --tracking-h2: -0.025em;
+    --tracking-h3: -0.015em;
+    --tracking-body: normal;
 }
 
 * {
@@ -25,80 +65,200 @@
     font-family: var(--font-body);
 }
 
-/* MODERN TECH & MARKETING DISPLAY HEADINGS · Sora (700–800) */
-h1, h2, .hero-headline, .section-headline {
-    font-family: var(--font-display) !important;
-    font-weight: 800;
-}
-
-/* CARD HEADLINES, NAVIGATION, BUTTONS & METRICS · Sora (600–800) */
-h3, h4, .font-display, .card-headline,
-nav, .nav-link, .mob-link, .footer-link,
-button, .btn-primary, .btn-contrast, .btn-secondary,
-.eyebrow-label, .eyebrow-light,
-.cat-pill, .chip-btn, .fab-tooltip,
-dd, [data-counter], label {
-    font-family: var(--font-ui) !important;
-}
-
-.highlight-accent,
-.hero-underline-accent {
-    font-family: var(--font-accent) !important;
-    font-weight: 800 !important;
-    letter-spacing: -0.025em;
-}
-
-/* BODY · Manrope (400–700) for Crisp, Modern Digital Readability */
-body, p, li, blockquote, input, textarea, select {
-    font-family: var(--font-body) !important;
-}
-
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 90px;
+    font-size: 16px;
 }
 
 body {
     margin: 0;
     background-color: var(--bg-page);
     color: var(--text-primary);
-    font-size: 19px;
-    line-height: 1.68;
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    font-weight: var(--weight-regular);
+    line-height: var(--leading-body);
+    letter-spacing: var(--tracking-body);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
 }
 
-/* Unified, High-Legibility Body Copy Across Every Page & Card */
+/* ==================== HEADINGS · ZALANDO SANS EXPANDED ==================== */
+h1, .hero-headline {
+    font-family: var(--font-heading);
+    font-size: var(--text-h1);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-h1);
+    letter-spacing: var(--tracking-h1);
+}
+
+h2, .section-headline {
+    font-family: var(--font-heading);
+    font-size: var(--text-h2);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-h2);
+    letter-spacing: var(--tracking-h2);
+    color: var(--text-primary);
+}
+
+h3, .card-headline {
+    font-family: var(--font-heading);
+    font-size: var(--text-card);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-h3);
+    letter-spacing: var(--tracking-h3);
+    color: var(--text-primary);
+}
+
+h4 {
+    font-family: var(--font-heading);
+    font-size: var(--text-service);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-h3);
+    letter-spacing: var(--tracking-h3);
+}
+
+/* Service & Section H3 Headings (22px desktop -> 19px mobile; Section H3 30px -> 26px -> 23px) */
+#svcShowcaseList h2,
+#svcShowcaseList h3 {
+    font-family: var(--font-heading);
+    font-size: var(--text-service);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-h3);
+    letter-spacing: var(--tracking-h3);
+}
+
+.section-h3 {
+    font-family: var(--font-heading);
+    font-size: var(--text-h3);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-h3);
+    letter-spacing: var(--tracking-h3);
+}
+
+.font-display {
+    font-family: var(--font-heading);
+}
+
+/* ==================== BODY, UI & CONTROLS · ZALANDO SANS ==================== */
+p, li, blockquote, dd,
+nav, .nav-link, .mob-link, .footer-link,
+button, .btn-primary, .btn-contrast, .btn-secondary,
+label, input, textarea, select,
+.eyebrow-label, .eyebrow-light, .yrs-tag,
+.cat-pill, .chip-btn, .fab-tooltip {
+    font-family: var(--font-body);
+}
+
+p, li, blockquote, dd {
+    font-size: var(--text-body);
+    font-weight: var(--weight-regular);
+    line-height: var(--leading-body);
+    letter-spacing: var(--tracking-body);
+}
+
 main p,
 main li,
 main blockquote,
 main dd {
-    font-size: clamp(1.12rem, 1.28vw, 1.22rem) !important;
-    line-height: 1.68 !important;
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    color: var(--text-secondary);
 }
 
+/* Service & Project Card Descriptions -> 16px desktop / 15px mobile, weight 400 */
+.yrs-card p,
+.yrs-card li,
+.yrs-card-highlight p,
+.yrs-card-highlight li,
+.yrs-card-navy p,
+.yrs-card-navy li,
+#svcShowcaseList p,
+#svcShowcaseList li,
+#clientWebsitesGrid p,
+.work-reveal-card p,
+.team-reveal-card p,
+#testimonialsGrid p,
+#achievementsGrid p {
+    font-size: var(--text-card-desc);
+    font-weight: var(--weight-regular);
+    line-height: var(--leading-body);
+}
+
+/* Statistics Labels -> 14px, weight 500 */
+[aria-label="Agency track record"] p {
+    font-size: var(--text-stat-label);
+    font-weight: var(--weight-medium);
+    line-height: 1.45;
+}
+
+/* Small Labels & Captions -> 13px */
 main .text-xs,
-main .\!text-xs {
-    font-size: 0.96rem !important;
-    line-height: 1.5 !important;
+main .\!text-xs,
+footer .text-xs,
+footer .\!text-xs,
+figcaption,
+.caption {
+    font-size: var(--text-label);
+    line-height: 1.45;
 }
 
 main .text-sm,
 main .\!text-sm {
-    font-size: 1.08rem !important;
-    line-height: 1.62 !important;
+    font-size: var(--text-supporting);
+    line-height: 1.55;
 }
 
 main .text-base,
 main .\!text-base {
-    font-size: 1.15rem !important;
-    line-height: 1.66 !important;
+    font-size: var(--text-card-desc);
+    line-height: 1.6;
 }
 
 main .text-lg,
 main .\!text-lg {
-    font-size: 1.24rem !important;
-    line-height: 1.66 !important;
+    font-size: var(--text-section-desc);
+    line-height: 1.6;
+}
+
+main p.font-medium,
+main span.font-medium {
+    font-weight: var(--weight-medium);
+}
+
+main p.font-semibold,
+main span.font-semibold,
+main strong {
+    font-weight: var(--weight-semibold);
+}
+
+/* Form Labels -> 15px | Form Inputs -> 16px */
+label {
+    font-size: var(--text-supporting);
+    font-weight: var(--weight-medium);
+    line-height: 1.45;
+    letter-spacing: 0.005em;
+}
+
+input, textarea, select {
+    font-size: var(--text-input);
+    font-weight: var(--weight-regular);
+    line-height: 1.5;
+}
+
+select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%230f172a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 8 10 12 14 8'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1.05rem 1.05rem;
+    padding-right: 2.75rem !important;
+    cursor: pointer;
 }
 
 /* Full-Width Responsive Container */
@@ -109,11 +269,11 @@ main .\!text-lg {
     padding-right: clamp(1.25rem, 3vw, 3.5rem);
 }
 
-/* Bold Agency Typographic Hierarchy */
+/* Eyebrow Labels (12–13px) & Supporting Subheadlines (15px -> 14px) */
 .eyebrow-label {
-    font-size: 14px !important;
-    font-weight: 800;
-    letter-spacing: 0.14em;
+    font-size: var(--text-label);
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--contrast);
     display: inline-flex;
@@ -123,16 +283,16 @@ main .\!text-lg {
 
 .eyebrow-label::before {
     content: "";
-    width: 22px;
-    height: 3px;
+    width: 20px;
+    height: 2.5px;
     background-color: var(--contrast);
     border-radius: 2px;
 }
 
 .eyebrow-light {
-    font-size: 14px !important;
-    font-weight: 800;
-    letter-spacing: 0.14em;
+    font-size: var(--text-label);
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: #fca5a5;
     display: inline-flex;
@@ -142,40 +302,20 @@ main .\!text-lg {
 
 .eyebrow-light::before {
     content: "";
-    width: 22px;
-    height: 3px;
+    width: 20px;
+    height: 2.5px;
     background-color: var(--contrast);
     border-radius: 2px;
 }
 
-.hero-headline {
-    font-size: clamp(2.35rem, 4.05vw, 3.55rem);
-    font-weight: 800;
-    line-height: 1.12;
-    letter-spacing: -0.025em;
-}
-
-.section-headline {
-    font-size: clamp(1.85rem, 2.9vw, 2.55rem);
-    font-weight: 800;
-    line-height: 1.16;
-    letter-spacing: -0.02em;
-    color: var(--text-primary);
-}
-
-.card-headline {
-    font-size: clamp(1.28rem, 1.6vw, 1.48rem);
-    font-weight: 700;
-    line-height: 1.28;
-    letter-spacing: -0.01em;
-    color: var(--text-primary);
-}
-
 .section-subheadline {
-    font-size: clamp(1.1rem, 1.35vw, 1.24rem) !important;
-    font-weight: 400;
-    line-height: 1.58;
-    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-size: var(--text-section-desc);
+    font-weight: var(--weight-regular);
+    line-height: var(--leading-body);
+    letter-spacing: var(--tracking-body);
+    color: var(--text-muted);
+    max-width: 64ch;
 }
 
 /* Highlighted & Underlined Headline Phrases · Distinct Bold Accent Typography */
@@ -341,8 +481,11 @@ main .\!text-lg {
 
 /* Navbar & Footer Dynamic Contrast Underline Hover */
 .nav-link {
-    font-size: 16px;
-    font-weight: 600;
+    font-family: var(--font-body);
+    font-size: var(--text-nav);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-nav);
+    letter-spacing: var(--tracking-body);
     color: var(--text-secondary);
     transition: color 0.2s ease;
     position: relative;
@@ -371,27 +514,28 @@ main .\!text-lg {
     width: 100%;
 }
 
+footer p,
+footer li,
+.footer-link {
+    font-family: var(--font-body);
+    font-size: var(--text-supporting);
+    line-height: 1.55;
+}
+
 .footer-link {
     position: relative;
     display: inline-block;
     color: #e2e8f0;
-    font-size: 15px;
-    font-weight: 500;
+    font-weight: var(--weight-regular);
+    line-height: var(--leading-nav);
     padding-bottom: 3px;
     transition: color 0.2s ease;
 }
 
 .footer-quick-link {
-    font-size: 17px !important;
-    font-weight: 600 !important;
-    letter-spacing: -0.01em;
+    font-size: var(--text-supporting);
+    font-weight: var(--weight-medium);
     padding-bottom: 4px;
-}
-
-@media (min-width: 640px) {
-    .footer-quick-link {
-        font-size: 18px !important;
-    }
 }
 
 .footer-link::after {
@@ -542,11 +686,67 @@ main .\!text-lg {
     transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease, color 0.25s ease;
 }
 
+.yrs-card .svc-icon-pop,
+.yrs-card-highlight .svc-icon-pop {
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
 .yrs-card:hover .w-12,
 .yrs-card:hover .w-11,
+.yrs-card:hover .svc-icon-pop,
 .yrs-card-highlight:hover .w-12,
-.yrs-card-highlight:hover .w-11 {
-    transform: scale(1.12) rotate(-6deg);
+.yrs-card-highlight:hover .w-11,
+.yrs-card-highlight:hover .svc-icon-pop {
+    transform: scale(1.14) rotate(-6deg);
+    background-color: var(--contrast) !important;
+    color: #ffffff !important;
+    box-shadow: 0 8px 18px -6px rgba(234, 56, 76, 0.45);
+}
+
+/* Sliding Underline Hover Effect (Matches Footer Quick Links) */
+.underline-link-hover {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding-bottom: 3px;
+    transition: color 0.2s ease;
+}
+
+.underline-link-hover::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--contrast);
+    border-radius: 2px;
+    transition: width 0.25s ease;
+}
+
+.underline-link-hover:hover {
+    color: #ffffff;
+}
+
+.underline-link-blue:hover {
+    color: var(--blue) !important;
+}
+
+.underline-link-coral:hover {
+    color: var(--contrast) !important;
+}
+
+.underline-blue-bar::after {
+    background-color: var(--blue) !important;
+    height: 2.5px !important;
+}
+
+.underline-blue-bar:hover {
+    color: var(--contrast) !important;
+}
+
+.underline-link-hover:hover::after {
+    width: 100%;
 }
 
 /* Ken Burns Animated Media Stage for Services Image/Video Showcases */
@@ -568,15 +768,19 @@ main .\!text-lg {
 
 /* Dynamic Contrast Buttons */
 .btn-contrast {
+    font-family: var(--font-body);
+    letter-spacing: -0.005em;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
     background-color: var(--contrast);
     color: #ffffff;
-    font-size: 15px;
-    font-weight: 700;
-    padding: 13px 28px;
+    font-size: var(--text-button);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-button);
+    letter-spacing: var(--tracking-body);
+    padding: 13px 26px;
     border-radius: 9999px;
     border: 1.5px solid var(--contrast);
     transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
@@ -591,15 +795,19 @@ main .\!text-lg {
 }
 
 .btn-primary {
+    font-family: var(--font-body);
+    letter-spacing: -0.005em;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
     background-color: var(--blue);
     color: #ffffff;
-    font-size: 15px;
-    font-weight: 700;
-    padding: 13px 28px;
+    font-size: var(--text-button);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-button);
+    letter-spacing: var(--tracking-body);
+    padding: 13px 26px;
     border-radius: 9999px;
     border: 1.5px solid var(--blue);
     transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
@@ -614,15 +822,19 @@ main .\!text-lg {
 }
 
 .btn-secondary {
+    font-family: var(--font-body);
+    letter-spacing: -0.005em;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
     background-color: #ffffff;
     color: var(--blue);
-    font-size: 15px;
-    font-weight: 700;
-    padding: 13px 28px;
+    font-size: var(--text-button);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-button);
+    letter-spacing: var(--tracking-body);
+    padding: 13px 26px;
     border-radius: 9999px;
     border: 1.5px solid var(--border-strong);
     transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1064,17 +1276,17 @@ main .\!text-lg {
 .yrs-tag {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
     padding: 7px 14px;
-    border-radius: 9px;
-    font-family: var(--font-ui) !important;
-    font-size: 0.96rem !important;
-    font-weight: 700;
+    border-radius: 10px;
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    font-weight: var(--weight-medium);
     line-height: 1.35;
-    letter-spacing: 0.015em;
+    letter-spacing: 0.005em;
 }
 
-/* Clean Left Justification, Natural Word Spacing & Paragraph Rhythm */
+/* Clean Left Justification & Natural SaaS Paragraph Rhythm */
 main p,
 main li,
 main blockquote,
@@ -1082,8 +1294,7 @@ main dd,
 footer p,
 footer li {
     text-align: left;
-    word-spacing: 0.01em;
-    letter-spacing: 0.008em;
+    letter-spacing: var(--tracking-body);
     hyphens: none;
     overflow-wrap: break-word;
     text-wrap: pretty;
@@ -1102,16 +1313,14 @@ h1, h2, h3, .hero-headline, .section-headline, .card-headline {
     text-shadow: 0 3px 22px rgba(6, 12, 38, 0.72);
 }
 
-.section-subheadline {
-    max-width: 64ch;
-    color: var(--text-secondary);
-    line-height: 1.66;
-}
+
 
 /* Smooth Hover-Reveal Showcase Cards (Client Websites - Our Works) */
 .work-reveal-card {
     position: relative;
-    height: 270px;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 205px;
     border-radius: 16px;
     overflow: hidden;
     background-color: #0e1c54;
@@ -1124,6 +1333,7 @@ h1, h2, h3, .hero-headline, .section-headline, .card-headline {
 
 @media (min-width: 640px) {
     .work-reveal-card {
+        aspect-ratio: auto;
         height: 295px;
     }
 }
@@ -1155,7 +1365,7 @@ h1, h2, h3, .hero-headline, .section-headline, .card-headline {
 .work-reveal-scrim {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(11, 22, 68, 0.04) 0%, rgba(11, 22, 68, 0.22) 45%, rgba(11, 22, 68, 0.72) 100%);
+    background: linear-gradient(180deg, rgba(11, 22, 68, 0.06) 0%, rgba(11, 22, 68, 0.36) 45%, rgba(11, 22, 68, 0.88) 100%);
     opacity: 0;
     transition: opacity 0.38s ease;
     pointer-events: none;
@@ -1326,4 +1536,400 @@ h1, h2, h3, .hero-headline, .section-headline, .card-headline {
 .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
+}
+
+
+/* ==================== MEET THE TEAM HOVER-REVEAL CARDS (MATCHES OUR WORKS) ==================== */
+.team-reveal-card {
+    position: relative;
+    height: 275px;
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: #f8fafc;
+    border: 1.5px solid var(--border);
+    box-shadow: 0 10px 28px -14px rgba(15, 23, 42, 0.12);
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.3s ease;
+}
+
+.team-reveal-card:hover,
+.team-reveal-card:focus-within {
+    transform: translateY(-5px);
+    border-color: var(--contrast);
+    box-shadow: 0 22px 44px -16px rgba(23, 43, 117, 0.26), 0 8px 20px -10px rgba(234, 56, 76, 0.18);
+}
+
+.team-reveal-media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.team-reveal-card:hover .team-reveal-media,
+.team-reveal-card:focus-within .team-reveal-media {
+    transform: scale(1.05);
+}
+
+.team-reveal-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(11, 22, 68, 0.04) 0%, rgba(11, 22, 68, 0.28) 45%, rgba(11, 22, 68, 0.86) 100%);
+    opacity: 0;
+    transition: opacity 0.38s ease;
+    pointer-events: none;
+}
+
+.team-reveal-card:hover .team-reveal-scrim,
+.team-reveal-card:focus-within .team-reveal-scrim {
+    opacity: 1;
+}
+
+.team-reveal-body {
+    position: absolute;
+    inset-x: 0;
+    bottom: 0;
+    z-index: 2;
+    padding: 1.35rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    pointer-events: none;
+}
+
+.team-reveal-details {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.3s ease,
+                transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.team-reveal-details-inner {
+    overflow: hidden;
+}
+
+.team-reveal-card:hover .team-reveal-details,
+.team-reveal-card:focus-within .team-reveal-details {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* Statistics & Counters · Zalando Sans Expanded (44px Desktop) */
+[data-counter] {
+    font-family: var(--font-heading);
+    font-size: var(--text-stat);
+    font-weight: var(--weight-semibold);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+}
+
+
+/* ==================== YRS INFOTECH SMOOTH LOGO FORMATION SPLASH SCREEN ==================== */
+.yrs-splash {
+    --splash-rate: 0.78;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: radial-gradient(circle at 50% 42%, #ffffff 0%, #f8faff 58%, #eef2ff 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: background-color 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.45s ease,
+                visibility 0.45s ease;
+}
+
+.yrs-splash.is-repeat {
+    --splash-rate: 0.56;
+}
+
+/* Subtle architectural grid + soft corner brand glows so the white canvas feels composed, never empty */
+.yrs-splash-backdrop {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    transition: opacity 0.45s ease;
+}
+
+.yrs-splash-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, rgba(35, 44, 125, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(35, 44, 125, 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(circle at 50% 48%, #000 28%, transparent 76%);
+    -webkit-mask-image: radial-gradient(circle at 50% 48%, #000 28%, transparent 76%);
+}
+
+.yrs-splash-orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(72px);
+    opacity: 0.42;
+}
+
+.yrs-splash-orb-blue {
+    width: 340px;
+    height: 340px;
+    top: -90px;
+    left: -70px;
+    background: rgba(35, 44, 125, 0.16);
+}
+
+.yrs-splash-orb-red {
+    width: 300px;
+    height: 300px;
+    bottom: -80px;
+    right: -60px;
+    background: rgba(229, 35, 27, 0.12);
+}
+
+.yrs-splash-orb-gold {
+    width: 240px;
+    height: 240px;
+    top: 18%;
+    right: 12%;
+    background: rgba(234, 157, 22, 0.11);
+}
+
+/* Subtle architectural corner framing brackets */
+.yrs-splash-corner {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-color: rgba(35, 44, 125, 0.18);
+    border-style: solid;
+}
+
+.yrs-splash-corner.tl { top: 28px; left: 28px; border-width: 2px 0 0 2px; border-top-left-radius: 6px; }
+.yrs-splash-corner.tr { top: 28px; right: 28px; border-width: 2px 2px 0 0; border-top-right-radius: 6px; }
+.yrs-splash-corner.bl { bottom: 28px; left: 28px; border-width: 0 0 2px 2px; border-bottom-left-radius: 6px; }
+.yrs-splash-corner.br { bottom: 28px; right: 28px; border-width: 0 2px 2px 0; border-bottom-right-radius: 6px; }
+
+.yrs-splash-stage {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    will-change: transform;
+    transform-origin: center center;
+}
+
+/* Crisp official logo proportions (728 x 304) */
+.yrs-logo-formation-svg {
+    height: 82px;
+    width: auto;
+    display: block;
+    overflow: visible;
+    filter: drop-shadow(0 12px 28px rgba(35, 44, 125, 0.08));
+}
+
+@media (min-width: 640px) {
+    .yrs-logo-formation-svg {
+        height: 106px;
+    }
+}
+
+/* Scene 1: Geometric outline trace */
+.yrs-guide-outline {
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 920;
+    stroke-dashoffset: 920;
+    opacity: 0;
+    animation: yrsGuideDraw calc(0.95s * var(--splash-rate)) cubic-bezier(0.25, 1, 0.5, 1) calc(0.04s * var(--splash-rate)) forwards,
+               yrsGuideFade calc(0.45s * var(--splash-rate)) ease calc(1.05s * var(--splash-rate)) forwards;
+}
+
+@keyframes yrsGuideDraw {
+    0%   { opacity: 0.45; stroke-dashoffset: 920; }
+    100% { opacity: 0.35; stroke-dashoffset: 0; }
+}
+
+@keyframes yrsGuideFade {
+    to { opacity: 0; }
+}
+
+/* Scene 2: Three-Colour Bevel Assembly */
+.yrs-part-red {
+    opacity: 0;
+    will-change: transform, opacity;
+    animation: yrsPartRedIn calc(0.88s * var(--splash-rate)) cubic-bezier(0.22, 1, 0.36, 1) calc(0.20s * var(--splash-rate)) forwards;
+}
+
+.yrs-part-blue {
+    opacity: 0;
+    will-change: transform, opacity;
+    animation: yrsPartBlueIn calc(0.88s * var(--splash-rate)) cubic-bezier(0.22, 1, 0.36, 1) calc(0.40s * var(--splash-rate)) forwards;
+}
+
+.yrs-part-gold {
+    opacity: 0;
+    will-change: transform, opacity;
+    animation: yrsPartGoldIn calc(0.88s * var(--splash-rate)) cubic-bezier(0.22, 1, 0.36, 1) calc(0.60s * var(--splash-rate)) forwards;
+}
+
+@keyframes yrsPartRedIn {
+    0%   { opacity: 0; transform: translate3d(0px, -34px, 0); }
+    100% { opacity: 1; transform: translate3d(0px, 0px, 0); }
+}
+
+@keyframes yrsPartBlueIn {
+    0%   { opacity: 0; transform: translate3d(-30px, 26px, 0); }
+    100% { opacity: 1; transform: translate3d(0px, 0px, 0); }
+}
+
+@keyframes yrsPartGoldIn {
+    0%   { opacity: 0; transform: translate3d(30px, 26px, 0); }
+    100% { opacity: 1; transform: translate3d(0px, 0px, 0); }
+}
+
+/* Scene 3: Red 'YRS' Lettering Smooth Left-to-Right Wipe + Soft Sheen */
+.yrs-part-yrs {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    -webkit-clip-path: inset(0 100% 0 0);
+    animation: yrsMaskReveal calc(0.72s * var(--splash-rate)) cubic-bezier(0.22, 1, 0.36, 1) calc(1.18s * var(--splash-rate)) forwards,
+               yrsSettleGlow calc(0.7s * var(--splash-rate)) ease calc(1.70s * var(--splash-rate)) forwards;
+}
+
+/* Scene 4: Navy-Blue 'Infotech' Lettering Smooth Left-to-Right Wipe */
+.yrs-part-infotech {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    -webkit-clip-path: inset(0 100% 0 0);
+    animation: yrsMaskReveal calc(0.82s * var(--splash-rate)) cubic-bezier(0.22, 1, 0.36, 1) calc(1.62s * var(--splash-rate)) forwards;
+}
+
+@keyframes yrsMaskReveal {
+    0% {
+        opacity: 1;
+        clip-path: inset(0 100% 0 0);
+        -webkit-clip-path: inset(0 100% 0 0);
+    }
+    100% {
+        opacity: 1;
+        clip-path: inset(0 0% 0 0);
+        -webkit-clip-path: inset(0 0% 0 0);
+    }
+}
+
+@keyframes yrsSettleGlow {
+    0%   { filter: brightness(1); }
+    45%  { filter: brightness(1.12); }
+    100% { filter: brightness(1); }
+}
+
+/* Minimalist Footer Studio Label & Short Segmented Loading Dashline */
+.yrs-splash-footer {
+    position: relative;
+    z-index: 2;
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65rem;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.yrs-splash-caption {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(35, 44, 125, 0.72);
+    animation: yrsCaptionFade calc(0.6s * var(--splash-rate)) ease calc(0.35s * var(--splash-rate)) both;
+}
+
+@keyframes yrsCaptionFade {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Sleek Continuous Hairline Progress Bar */
+.yrs-splash-line-track {
+    width: 148px;
+    height: 2.5px;
+    border-radius: 9999px;
+    background-color: rgba(35, 44, 125, 0.12);
+    overflow: hidden;
+    position: relative;
+}
+
+.yrs-splash-line-fill {
+    width: 100%;
+    height: 100%;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #e5231b 0%, #232c7d 52%, #ea9d16 100%);
+    transform: scaleX(0);
+    transform-origin: left center;
+    animation: yrsLineSweep calc(2.15s * var(--splash-rate)) cubic-bezier(0.22, 1, 0.36, 1) calc(0.10s * var(--splash-rate)) forwards;
+}
+
+@keyframes yrsLineSweep {
+    0%   { transform: scaleX(0); }
+    100% { transform: scaleX(1); }
+}
+
+/* Scene 5: Backdrop & dashline dissolve smoothly as logo glides directly into #siteHeader .brand-logo */
+.yrs-splash.is-docking {
+    background: transparent;
+    background-color: rgba(255, 255, 255, 0);
+    pointer-events: none;
+}
+
+.yrs-splash.is-docking .yrs-splash-backdrop,
+.yrs-splash.is-docking .yrs-splash-footer {
+    opacity: 0;
+    transform: translateY(6px);
+}
+
+.yrs-splash.is-docking .yrs-logo-formation-svg {
+    filter: none;
+}
+
+.yrs-splash.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .yrs-splash,
+    .yrs-splash-stage,
+    .yrs-guide-outline,
+    .yrs-part-red,
+    .yrs-part-blue,
+    .yrs-part-gold,
+    .yrs-part-yrs,
+    .yrs-part-infotech,
+    .yrs-splash-caption,
+    .yrs-splash-line-fill {
+        animation: none !important;
+        transition: opacity 0.25s ease !important;
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+        -webkit-clip-path: none !important;
+    }
+    .yrs-guide-outline {
+        opacity: 0 !important;
+    }
 }

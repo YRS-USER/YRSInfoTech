@@ -34,7 +34,7 @@
     /* Client Logos Marquee (Large Framed Logo Cards across Home & About) */
     const clientTracks = document.querySelectorAll('#clients, .js-client-marquee');
     if (clientTracks.length && D.CLIENT_LOGOS) {
-        const formatAlt = slug => slug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+        const formatAlt = slug => slug.replace(/-logo$/, '').replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) + ' Client Logo';
         const logosHtml = D.CLIENT_LOGOS.concat(D.CLIENT_LOGOS).map(n =>
             `<div class="client-logo-card">
                 <img src="assets/img/client/${n}.webp" alt="${formatAlt(n)}" loading="lazy" class="client-logo-item">
@@ -67,306 +67,7 @@
         `).join('');
     }
 
-    /* Services Page: Full-Width Editorial Showcase Bands with Custom Flat-Vector Service Animations */
-    const getServiceVectorAnimation = (serviceId) => {
-        if (serviceId === 'web-design-development') {
-            return `
-            <svg viewBox="0 0 460 220" preserveAspectRatio="xMidYMid slice" class="w-full h-full object-cover block select-none" role="img" aria-label="Animated Web Design and Development Studio Illustration">
-                <rect width="460" height="220" fill="#f4f6fb"/>
-                <!-- Subtle ambient dot grid -->
-                <g fill="#cbd5e1" opacity="0.55">
-                    <circle cx="34" cy="30" r="2"/><circle cx="64" cy="30" r="2"/><circle cx="400" cy="32" r="2"/><circle cx="430" cy="32" r="2"/>
-                    <circle cx="34" cy="190" r="2"/><circle cx="430" cy="190" r="2"/>
-                </g>
-
-                <!-- Left Color Swatch Fan (UI/UX System) -->
-                <g class="svc-anim-fan" style="transform-origin: 82px 86px;">
-                    <rect x="64" y="34" width="22" height="58" rx="11" fill="#172b75" transform="rotate(-34 82 86)"/>
-                    <rect x="64" y="34" width="22" height="58" rx="11" fill="#ea384c" transform="rotate(-14 82 86)"/>
-                    <rect x="64" y="34" width="22" height="58" rx="11" fill="#f59e0b" transform="rotate(6 82 86)"/>
-                    <rect x="64" y="34" width="22" height="58" rx="11" fill="#0ea5e9" transform="rotate(26 82 86)"/>
-                    <circle cx="82" cy="84" r="5" fill="#ffffff"/>
-                </g>
-
-                <!-- Coffee Mug -->
-                <circle cx="48" cy="136" r="16" fill="#e2e8f0"/>
-                <circle cx="48" cy="136" r="12" fill="#ffffff"/>
-                <circle cx="48" cy="136" r="9" fill="#3b2f2f"/>
-
-                <!-- Left Tablet: Wireframe Blocks Animating In -->
-                <g transform="translate(66, 134) rotate(-12)">
-                    <rect x="0" y="0" width="66" height="50" rx="7" fill="#334155"/>
-                    <rect x="5" y="5" width="56" height="40" rx="4" fill="#ffffff"/>
-                    <rect x="10" y="10" width="46" height="9" rx="2" fill="#172b75" class="svc-anim-pulse"/>
-                    <rect x="10" y="23" width="21" height="16" rx="2" fill="#fee2e2"/>
-                    <rect x="35" y="23" width="21" height="16" rx="2" fill="#e0e7ff"/>
-                </g>
-
-                <!-- Center Laptop: Responsive Website + Code Preview -->
-                <g transform="translate(154, 46)">
-                    <!-- Screen Frame -->
-                    <rect x="8" y="0" width="136" height="88" rx="8" fill="#1e293b"/>
-                    <rect x="14" y="6" width="124" height="76" rx="4" fill="#ffffff"/>
-                    <!-- Browser Top Bar -->
-                    <rect x="14" y="6" width="124" height="12" rx="3" fill="#172b75"/>
-                    <circle cx="21" cy="12" r="2" fill="#ea384c"/>
-                    <circle cx="27" cy="12" r="2" fill="#f59e0b"/>
-                    <circle cx="33" cy="12" r="2" fill="#22c55e"/>
-                    <!-- Hero Banner Inside Browser -->
-                    <rect x="20" y="23" width="64" height="24" rx="3" fill="#eef2ff"/>
-                    <rect x="25" y="28" width="38" height="4" rx="2" fill="#172b75"/>
-                    <rect x="25" y="35" width="26" height="3" rx="1.5" fill="#64748b"/>
-                    <rect x="25" y="40" width="18" height="4" rx="2" fill="#ea384c" class="svc-anim-pulse"/>
-                    <!-- Right Code Panel Inside Browser -->
-                    <rect x="88" y="23" width="44" height="53" rx="3" fill="#0f172a"/>
-                    <rect x="93" y="29" width="24" height="3" rx="1.5" fill="#38bdf8" class="svc-anim-bar-1"/>
-                    <rect x="93" y="36" width="32" height="3" rx="1.5" fill="#fca5a5" class="svc-anim-bar-2"/>
-                    <rect x="93" y="43" width="20" height="3" rx="1.5" fill="#fbbf24" class="svc-anim-bar-3"/>
-                    <rect x="93" y="50" width="28" height="3" rx="1.5" fill="#4ade80" class="svc-anim-bar-1"/>
-                    <rect x="93" y="57" width="18" height="3" rx="1.5" fill="#38bdf8"/>
-                    <!-- Feature Cards Row -->
-                    <rect x="20" y="52" width="19" height="24" rx="2.5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-                    <rect x="42" y="52" width="19" height="24" rx="2.5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-                    <rect x="64" y="52" width="19" height="24" rx="2.5" fill="#fff1f2" stroke="#fecdd3" stroke-width="1"/>
-                    <!-- Keyboard Base -->
-                    <rect x="0" y="88" width="152" height="52" rx="6" fill="#cbd5e1"/>
-                    <rect x="12" y="94" width="128" height="28" rx="3" fill="#475569"/>
-                    <rect x="56" y="126" width="40" height="10" rx="2" fill="#94a3b8"/>
-                </g>
-
-                <!-- Animated Cursor Clicking Live CTA -->
-                <g class="svc-anim-cursor">
-                    <polygon points="222,86 222,102 226,98 230,105 233,103 229,96 234,96" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
-                </g>
-
-                <!-- Right Smartphone: Mobile Responsive Sync -->
-                <g transform="translate(342, 92)">
-                    <path d="M-28,28 L0,28" stroke="#64748b" stroke-width="2.5" stroke-dasharray="4 3"/>
-                    <rect x="0" y="0" width="44" height="76" rx="8" fill="#1e293b"/>
-                    <rect x="4" y="7" width="36" height="60" rx="4" fill="#ffffff"/>
-                    <rect x="8" y="12" width="28" height="14" rx="2.5" fill="#172b75"/>
-                    <rect x="8" y="30" width="28" height="8" rx="2" fill="#ea384c" class="svc-anim-pulse"/>
-                    <rect x="8" y="42" width="28" height="10" rx="2" fill="#e2e8f0"/>
-                    <rect x="8" y="55" width="18" height="7" rx="2" fill="#22c55e"/>
-                </g>
-
-                <!-- Top-Right Speed & SSL Badge -->
-                <g transform="translate(324, 28)">
-                    <rect x="0" y="0" width="96" height="44" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-                    <circle cx="20" cy="22" r="11" fill="#dcfce7"/>
-                    <path d="M15,22 L19,26 L26,18" fill="none" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                    <rect x="38" y="14" width="44" height="5" rx="2.5" fill="#172b75"/>
-                    <rect x="38" y="24" width="32" height="4" rx="2" fill="#94a3b8"/>
-                </g>
-
-                <!-- Animated Hands Typing on Keyboard -->
-                <g class="svc-anim-hand-left">
-                    <rect x="166" y="156" width="20" height="48" rx="8" fill="#ea384c"/>
-                    <rect x="166" y="152" width="20" height="8" rx="3" fill="#ffffff"/>
-                    <circle cx="176" cy="146" r="9" fill="#f1c27d"/>
-                </g>
-                <g class="svc-anim-hand-right">
-                    <rect x="274" y="156" width="20" height="48" rx="8" fill="#ea384c"/>
-                    <rect x="274" y="152" width="20" height="8" rx="3" fill="#ffffff"/>
-                    <circle cx="284" cy="146" r="9" fill="#f1c27d"/>
-                </g>
-            </svg>`;
-        }
-
-        if (serviceId === 'digital-marketing') {
-            return `
-            <svg viewBox="0 0 460 220" preserveAspectRatio="xMidYMid slice" class="w-full h-full object-cover block select-none" role="img" aria-label="Animated Digital Marketing, SEO and Paid Ads Desk Illustration">
-                <rect width="460" height="220" fill="#f4f6fb"/>
-
-                <!-- Fanning Social Media Channels (Meta, Google, LinkedIn, YouTube) -->
-                <g class="svc-anim-fan" style="transform-origin: 96px 86px;">
-                    <g transform="rotate(-38 96 86)">
-                        <rect x="84" y="28" width="24" height="60" rx="12" fill="#e2e8f0"/>
-                        <circle cx="96" cy="40" r="11" fill="#172b75"/>
-                        <text x="96" y="44" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800" font-family="sans-serif">in</text>
-                    </g>
-                    <g transform="rotate(-14 96 86)">
-                        <rect x="84" y="28" width="24" height="60" rx="12" fill="#e2e8f0"/>
-                        <circle cx="96" cy="40" r="11" fill="#ea384c"/>
-                        <polygon points="93,36 102,40 93,44" fill="#ffffff"/>
-                    </g>
-                    <g transform="rotate(10 96 86)">
-                        <rect x="84" y="28" width="24" height="60" rx="12" fill="#e2e8f0"/>
-                        <circle cx="96" cy="40" r="11" fill="#0ea5e9"/>
-                        <text x="96" y="44" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800" font-family="sans-serif">G</text>
-                    </g>
-                    <g transform="rotate(34 96 86)">
-                        <rect x="84" y="28" width="24" height="60" rx="12" fill="#e2e8f0"/>
-                        <circle cx="96" cy="40" r="11" fill="#2563eb"/>
-                        <text x="96" y="44" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800" font-family="sans-serif">f</text>
-                    </g>
-                    <circle cx="96" cy="86" r="5" fill="#ffffff"/>
-                </g>
-
-                <!-- Coffee Cup & Stationary -->
-                <circle cx="46" cy="44" r="14" fill="#cbd5e1"/>
-                <circle cx="46" cy="44" r="10" fill="#3b2f2f"/>
-
-                <!-- Left Tablet Playing Video Ad Campaign -->
-                <g transform="translate(56, 118) rotate(-14)">
-                    <rect x="0" y="0" width="66" height="52" rx="7" fill="#334155"/>
-                    <rect x="5" y="5" width="56" height="42" rx="4" fill="#ffffff"/>
-                    <rect x="10" y="10" width="46" height="22" rx="3" fill="#fff1f2"/>
-                    <rect x="24" y="14" width="18" height="14" rx="3" fill="#ea384c" class="svc-anim-pulse"/>
-                    <polygon points="31,18 37,21 31,24" fill="#ffffff"/>
-                    <rect x="10" y="36" width="32" height="3.5" rx="1.5" fill="#94a3b8"/>
-                    <rect x="10" y="41" width="22" height="3" rx="1.5" fill="#cbd5e1"/>
-                </g>
-
-                <!-- Center Search Engine & Campaign Dashboard Laptop -->
-                <g transform="translate(152, 46)">
-                    <rect x="8" y="0" width="136" height="88" rx="8" fill="#1e293b"/>
-                    <rect x="14" y="6" width="124" height="76" rx="4" fill="#ffffff"/>
-                    <!-- Google Search Dots -->
-                    <circle cx="52" cy="28" r="4.5" fill="#2563eb"/>
-                    <circle cx="64" cy="28" r="4.5" fill="#ea384c"/>
-                    <circle cx="76" cy="28" r="4.5" fill="#f59e0b"/>
-                    <circle cx="88" cy="28" r="4.5" fill="#2563eb"/>
-                    <circle cx="100" cy="28" r="4.5" fill="#16a34a"/>
-                    <!-- Search Input Pill -->
-                    <rect x="34" y="39" width="84" height="13" rx="6.5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-                    <rect x="42" y="44" width="44" height="3.5" rx="1.75" fill="#172b75" class="svc-anim-bar-1"/>
-                    <!-- Top Search Result Rank #1 -->
-                    <rect x="34" y="58" width="84" height="16" rx="3" fill="#eef2ff"/>
-                    <rect x="40" y="62" width="38" height="3.5" rx="1.75" fill="#172b75"/>
-                    <rect x="40" y="68" width="56" height="2.5" rx="1.25" fill="#64748b"/>
-                    <rect x="94" y="62" width="18" height="8" rx="4" fill="#ea384c" class="svc-anim-pulse"/>
-                    <!-- Keyboard Base -->
-                    <rect x="0" y="88" width="152" height="52" rx="6" fill="#cbd5e1"/>
-                    <rect x="12" y="94" width="128" height="28" rx="3" fill="#475569"/>
-                    <rect x="56" y="126" width="40" height="10" rx="2" fill="#94a3b8"/>
-                </g>
-
-                <!-- Animated Cursor Clicking Search Bar -->
-                <g class="svc-anim-cursor">
-                    <polygon points="244,92 244,108 248,104 252,111 255,109 251,102 256,102" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
-                </g>
-
-                <!-- Top-Right Campaign Brief & Leads Sheet -->
-                <g transform="translate(320, 26)">
-                    <rect x="0" y="0" width="96" height="54" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-                    <rect x="10" y="10" width="32" height="34" rx="3" fill="#fef3c7"/>
-                    <circle cx="26" cy="22" r="6" fill="#f59e0b"/>
-                    <rect x="48" y="12" width="38" height="4" rx="2" fill="#172b75"/>
-                    <rect x="48" y="21" width="30" height="3.5" rx="1.75" fill="#94a3b8"/>
-                    <rect x="48" y="29" width="34" height="3.5" rx="1.75" fill="#94a3b8"/>
-                    <rect x="48" y="37" width="24" height="6" rx="3" fill="#ea384c"/>
-                </g>
-
-                <!-- Right Smartphone Displaying Rising Conversion Bar Chart -->
-                <g transform="translate(342, 96)">
-                    <path d="M-28,32 L0,32" stroke="#475569" stroke-width="2.5"/>
-                    <rect x="0" y="0" width="46" height="78" rx="8" fill="#1e293b"/>
-                    <rect x="4" y="7" width="38" height="62" rx="4" fill="#ffffff"/>
-                    <rect x="10" y="42" width="6" height="18" rx="1.5" fill="#2563eb" class="svc-anim-bar-1"/>
-                    <rect x="19" y="32" width="6" height="28" rx="1.5" fill="#ea384c" class="svc-anim-bar-2"/>
-                    <rect x="28" y="20" width="6" height="40" rx="1.5" fill="#16a34a" class="svc-anim-bar-3"/>
-                    <rect x="10" y="12" width="24" height="4" rx="2" fill="#172b75"/>
-                </g>
-
-                <!-- Animated Hands -->
-                <g class="svc-anim-hand-left">
-                    <rect x="76" y="158" width="18" height="46" rx="8" fill="#ea384c"/>
-                    <rect x="76" y="154" width="18" height="8" rx="3" fill="#ffffff"/>
-                    <circle cx="85" cy="148" r="8.5" fill="#f1c27d"/>
-                </g>
-                <g class="svc-anim-hand-right">
-                    <rect x="266" y="156" width="20" height="48" rx="8" fill="#ea384c"/>
-                    <rect x="266" y="152" width="20" height="8" rx="3" fill="#ffffff"/>
-                    <circle cx="276" cy="146" r="9" fill="#f1c27d"/>
-                </g>
-            </svg>`;
-        }
-
-        return `
-        <svg viewBox="0 0 460 220" preserveAspectRatio="xMidYMid slice" class="w-full h-full object-cover block select-none" role="img" aria-label="Animated Content, Reels, Branding and Print Studio Illustration">
-            <rect width="460" height="220" fill="#f4f6fb"/>
-
-            <!-- Fanning Brand Color Swatches -->
-            <g class="svc-anim-fan" style="transform-origin: 86px 88px;">
-                <rect x="74" y="28" width="24" height="62" rx="6" fill="#172b75" transform="rotate(-36 86 88)"/>
-                <rect x="74" y="28" width="24" height="62" rx="6" fill="#ea384c" transform="rotate(-12 86 88)"/>
-                <rect x="74" y="28" width="24" height="62" rx="6" fill="#f59e0b" transform="rotate(12 86 88)"/>
-                <rect x="74" y="28" width="24" height="62" rx="6" fill="#10b981" transform="rotate(36 86 88)"/>
-                <circle cx="86" cy="86" r="4.5" fill="#ffffff"/>
-            </g>
-
-            <!-- Left Print Brochure & Visiting Cards -->
-            <g transform="translate(46, 122) rotate(-10)">
-                <rect x="0" y="0" width="76" height="54" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-                <rect x="8" y="8" width="28" height="38" rx="3" fill="#172b75"/>
-                <circle cx="22" cy="22" r="7" fill="#ea384c"/>
-                <rect x="13" y="34" width="18" height="3" rx="1.5" fill="#ffffff"/>
-                <rect x="42" y="10" width="26" height="4" rx="2" fill="#172b75"/>
-                <rect x="42" y="18" width="22" height="3" rx="1.5" fill="#94a3b8"/>
-                <rect x="42" y="25" width="24" height="3" rx="1.5" fill="#94a3b8"/>
-                <rect x="42" y="34" width="18" height="8" rx="4" fill="#ea384c"/>
-            </g>
-
-            <!-- Center Video Editing & Reels Production Laptop -->
-            <g transform="translate(152, 44)">
-                <rect x="8" y="0" width="136" height="90" rx="8" fill="#1e293b"/>
-                <rect x="14" y="6" width="124" height="78" rx="4" fill="#0f172a"/>
-                <!-- Video Stage Preview -->
-                <rect x="20" y="12" width="76" height="44" rx="4" fill="#172b75"/>
-                <circle cx="58" cy="34" r="12" fill="#ea384c" class="svc-anim-pulse"/>
-                <polygon points="55,29 64,34 55,39" fill="#ffffff"/>
-                <!-- Bilingual Tamil / English Tag -->
-                <rect x="100" y="12" width="32" height="19" rx="3" fill="#fef3c7"/>
-                <text x="116" y="24" text-anchor="middle" fill="#172b75" font-size="8" font-weight="800" font-family="sans-serif">தமிழ்</text>
-                <rect x="100" y="35" width="32" height="21" rx="3" fill="#e0e7ff"/>
-                <text x="116" y="48" text-anchor="middle" fill="#172b75" font-size="8" font-weight="800" font-family="sans-serif">ENG</text>
-                <!-- Animated Timeline Track -->
-                <rect x="20" y="61" width="112" height="16" rx="3" fill="#1e293b"/>
-                <rect x="24" y="65" width="34" height="8" rx="2" fill="#38bdf8"/>
-                <rect x="61" y="65" width="40" height="8" rx="2" fill="#ea384c"/>
-                <rect x="104" y="65" width="24" height="8" rx="2" fill="#f59e0b"/>
-                <rect x="46" y="60" width="2.5" height="18" fill="#ffffff" class="svc-anim-playhead"/>
-                <!-- Keyboard Base -->
-                <rect x="0" y="90" width="152" height="50" rx="6" fill="#cbd5e1"/>
-                <rect x="12" y="96" width="128" height="26" rx="3" fill="#475569"/>
-                <rect x="56" y="126" width="40" height="10" rx="2" fill="#94a3b8"/>
-            </g>
-
-            <!-- Top-Right Cinema Camera / Lens Icon -->
-            <g transform="translate(332, 28)">
-                <rect x="0" y="8" width="68" height="42" rx="8" fill="#1e293b"/>
-                <rect x="20" y="2" width="28" height="8" rx="3" fill="#334155"/>
-                <circle cx="34" cy="29" r="14" fill="#475569"/>
-                <circle cx="34" cy="29" r="9" fill="#0ea5e9" class="svc-anim-pulse"/>
-                <circle cx="31" cy="26" r="2.5" fill="#ffffff"/>
-                <circle cx="56" cy="16" r="3" fill="#ea384c"/>
-            </g>
-
-            <!-- Right Vertical Reel Phone Preview -->
-            <g transform="translate(342, 92)">
-                <rect x="0" y="0" width="46" height="80" rx="9" fill="#1e293b"/>
-                <rect x="4" y="7" width="38" height="64" rx="5" fill="#fff1f2"/>
-                <rect x="9" y="13" width="28" height="34" rx="4" fill="#172b75"/>
-                <polygon points="20,25 28,30 20,35" fill="#ffffff"/>
-                <rect x="9" y="52" width="28" height="4" rx="2" fill="#ea384c" class="svc-anim-bar-1"/>
-                <rect x="9" y="59" width="20" height="3.5" rx="1.75" fill="#64748b"/>
-            </g>
-
-            <!-- Animated Hands -->
-            <g class="svc-anim-hand-left">
-                <rect x="166" y="156" width="20" height="48" rx="8" fill="#ea384c"/>
-                <rect x="166" y="152" width="20" height="8" rx="3" fill="#ffffff"/>
-                <circle cx="176" cy="146" r="9" fill="#f1c27d"/>
-            </g>
-            <g class="svc-anim-hand-right">
-                <rect x="274" y="156" width="20" height="48" rx="8" fill="#ea384c"/>
-                <rect x="274" y="152" width="20" height="8" rx="3" fill="#ffffff"/>
-                <circle cx="284" cy="146" r="9" fill="#f1c27d"/>
-            </g>
-        </svg>`;
-    };
-
+    /* Services Page: Interactive Multi-Select Scope Builder Cards (No SVG Animations or Execution Steps) */
     const svcShowcaseList = $('#svcShowcaseList');
     const svcJumpBar = $('#svcJumpBar');
     if (svcShowcaseList && D.SERVICES) {
@@ -381,88 +82,225 @@
 
         svcShowcaseList.innerHTML = D.SERVICES.map((s, idx) => {
             const isHighlighted = idx === 1;
+            const subItems = s.subServices || [];
             return `
-            <article id="${s.id}" class="${isHighlighted ? 'yrs-card-highlight' : 'yrs-card bg-white'} w-full p-5 sm:p-7 reveal">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7 items-stretch">
-                    <!-- ZONE 1 (4 Cols): Outcome Headline, Problem-to-Solution Narrative & Action CTAs -->
-                    <div class="lg:col-span-4 flex flex-col justify-between lg:pr-6 lg:border-r lg:border-slate-200/80">
+            <article id="${s.id}" class="group ${isHighlighted ? 'yrs-card-highlight' : 'yrs-card bg-white'} w-full p-5 sm:p-8 reveal" data-service-card="${esc(s.title)}">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+                    <!-- LEFT COLUMN (5 Cols): Service Identity, Desktop Gap/Solution & Desktop Deliverables -->
+                    <div class="lg:col-span-5 flex flex-col justify-between lg:pr-7 lg:border-r lg:border-slate-200/80">
                         <div>
-                            <div class="flex flex-wrap items-center gap-2 mb-3">
-                                <span class="w-9 h-9 rounded-lg ${isHighlighted ? 'bg-[#ea384c]' : 'bg-[#172b75]'} text-white flex items-center justify-center text-xs shrink-0">
-                                    <i class="fas ${s.icon}"></i>
-                                </span>
-                                <span class="text-xs font-extrabold uppercase tracking-wider ${isHighlighted ? 'text-[#ea384c]' : 'text-[#172b75]'}">Service ${s.code} · ${esc(s.category)}</span>
-                            </div>
-
-                            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-2">${esc(s.title)}</h2>
-                            <p class="text-sm font-bold text-[#172b75] mb-3">${esc(s.headline)}</p>
-                            ${s.challenge ? `<p class="text-xs sm:text-sm bg-[#fff1f2]/80 border-l-3 border-[#ea384c] text-slate-700 px-3 py-2 rounded-r-lg mb-3 leading-relaxed"><strong class="text-[#ea384c]">The Gap:</strong> ${esc(s.challenge)}</p>` : ''}
-                            <p class="text-slate-600 text-base leading-relaxed mb-5"><strong class="text-slate-900">Our Solution:</strong> ${esc(s.short)}</p>
-                        </div>
-
-                        <div class="flex flex-wrap items-center gap-2.5 pt-4 border-t border-slate-100">
-                            <button type="button" onclick="requestService('${s.title.replace(/'/g, "\'")}')" class="${isHighlighted ? 'btn-contrast' : 'btn-primary'} !py-2.5 !px-4 !text-sm">
-                                <i class="fas fa-paper-plane text-[11px]"></i> Request Quote
-                            </button>
-                            <a href="https://wa.me/919840046168?text=${encodeURIComponent('Hi YRS Infotech, I am interested in ' + s.title + ' for my business. Can we discuss?')}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#f0fdf4] text-[#15803d] hover:bg-[#16a34a] hover:text-white border border-[#bbf7d0] font-bold !text-sm transition">
-                                <i class="fab fa-whatsapp text-sm"></i> WhatsApp
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- ZONE 2 (4 Cols): Scope Tags & Concrete Business Outcomes -->
-                    <div class="lg:col-span-4 flex flex-col justify-between bg-slate-50/90 border border-slate-200/80 rounded-xl p-4 sm:p-5">
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-3">
-                                <span class="text-xs font-extrabold uppercase tracking-wider text-[#172b75]">Scope &amp; Specializations</span>
-                                <span class="yrs-tag !py-1 !px-2.5 !text-xs bg-[#fff8eb] border border-[#fde68a] text-slate-800">
+                            <div class="flex flex-wrap items-center justify-between gap-2.5 mb-4">
+                                <div class="flex items-center gap-3">
+                                    <span class="svc-icon-pop w-12 h-12 rounded-xl ${isHighlighted ? 'bg-[#172b75] text-white group-hover:bg-[#ea384c]' : 'bg-[#eef2ff] text-[#172b75] group-hover:bg-[#ea384c] group-hover:text-white'} flex items-center justify-center text-base shrink-0 shadow-xs transition-colors">
+                                        <i class="fas ${s.icon}"></i>
+                                    </span>
+                                    <span class="text-xs font-semibold uppercase tracking-wider ${isHighlighted ? 'text-[#ea384c]' : 'text-[#172b75]'}">Service ${s.code} · ${esc(s.category)}</span>
+                                </div>
+                                <span class="yrs-tag bg-[#fff8eb] border border-[#fde68a] text-slate-800">
                                     <i class="far fa-clock mr-1 text-[#172b75]"></i>${esc(s.timeline)}
                                 </span>
                             </div>
 
-                            ${s.subServices ? `<div class="flex flex-wrap gap-1.5 mb-4">${s.subServices.map(sub => `<span class="yrs-tag !py-1 !px-2.5 !text-xs bg-white text-[#172b75] border border-[#c7d2fe] shadow-2xs">${esc(sub)}</span>`).join('')}</div>` : ''}
+                            <h2 class="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight mb-2.5">${esc(s.title)}</h2>
+                            <p class="font-medium text-[#172b75] mb-4">${esc(s.headline)}</p>
+
+                            <!-- Desktop-only Gap & Solution details (hidden on mobile view for clean mobile focus) -->
+                            <div class="hidden md:block space-y-3 mb-5">
+                                ${s.challenge ? `<p class="bg-[#fff1f2]/85 border-l-3 border-[#ea384c] text-slate-700 px-3.5 py-2.5 rounded-r-lg leading-relaxed"><strong class="text-[#ea384c]">The Gap:</strong> ${esc(s.challenge)}</p>` : ''}
+                                <p class="text-slate-600 leading-relaxed"><strong class="text-slate-900">Our Solution:</strong> ${esc(s.short)}</p>
+                            </div>
                         </div>
 
-                        <div class="pt-3 border-t border-slate-200/70">
-                            <p class="!text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">What You Get</p>
-                            <ul class="space-y-2 text-sm text-slate-700">
-                                ${s.bullets.map(b => `<li class="flex items-start gap-2"><i class="fas fa-circle-check text-[#ea384c] mt-1 text-xs shrink-0"></i><span>${esc(b)}</span></li>`).join('')}
+                        <!-- Desktop-only What You Get list (hidden on mobile view) -->
+                        <div class="hidden md:block pt-4 border-t border-slate-200/75">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2.5">What You Get</p>
+                            <ul class="space-y-2 text-slate-700">
+                                ${s.bullets.map(b => `<li class="flex items-start gap-2.5"><i class="fas fa-circle-check text-[#ea384c] mt-1 text-xs shrink-0"></i><span>${esc(b)}</span></li>`).join('')}
                             </ul>
                         </div>
                     </div>
 
-                    <!-- ZONE 3 (4 Cols): Full-Fill Animated Service Illustration + Execution Steps Footer -->
-                    <div class="lg:col-span-4 flex flex-col">
-                        <div class="service-media-stage bg-[#f4f6fb] border border-slate-200 rounded-xl overflow-hidden shadow-sm h-full flex flex-col">
-                            <div class="relative flex-1 min-h-[245px] sm:min-h-[270px] w-full overflow-hidden bg-[#f4f6fb]">
-                                ${getServiceVectorAnimation(s.id)}
+                    <!-- RIGHT COLUMN (7 Cols): Compact Interactive Scope Builder (Zero Unused Space) -->
+                    <div class="lg:col-span-7 self-center w-full flex flex-col justify-between bg-slate-50/90 border border-slate-200/90 rounded-2xl p-5 sm:p-6">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-[#172b75]">
+                                    Select Scope &amp; Specializations
+                                </span>
+                                <span class="svc-selected-badge yrs-tag bg-white text-[#172b75] border border-[#c7d2fe]">
+                                    0 Selected
+                                </span>
+                            </div>
+                            <p class="text-sm text-slate-600 mb-4">Tap one or more deliverables below to customize your enquiry:</p>
 
-                                <div class="absolute top-2.5 left-2.5 right-2.5 flex flex-wrap items-center justify-between gap-1.5 pointer-events-none">
-                                    <span class="yrs-tag !py-1 !px-2.5 !text-xs bg-[#172b75]/95 backdrop-blur-md text-white border border-white/20 shadow-xs">
-                                        <i class="fas ${s.icon} text-[#fca5a5] mr-1"></i> ${esc(s.mediaBadge)}
-                                    </span>
-                                    <span class="yrs-tag !py-1 !px-2.5 !text-xs bg-[#ea384c] text-white shadow-xs">
-                                        ${esc(s.metric)}
-                                    </span>
-                                </div>
+                            <!-- Multi-Select Tag Grid -->
+                            <div class="flex flex-wrap gap-2.5 mb-5" role="group" aria-label="Select ${esc(s.title)} specializations">
+                                ${subItems.map(sub => `
+                                    <button type="button"
+                                            aria-pressed="false"
+                                            data-scope-tag="${esc(sub)}"
+                                            class="svc-scope-chip yrs-tag bg-white text-[#172b75] border border-[#cbd5e1] hover:border-[#172b75] transition cursor-pointer select-none">
+                                        <i class="fas fa-plus chip-state-icon text-xs text-[#ea384c] transition-transform"></i>
+                                        <span>${esc(sub)}</span>
+                                    </button>
+                                `).join('')}
                             </div>
 
-                            <div class="bg-white p-3.5 border-t border-slate-200 shrink-0">
-                                <p class="!text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Execution Steps</p>
-                                <div class="flex flex-nowrap items-center justify-between gap-1 overflow-x-auto no-scrollbar">
-                                    ${s.flow.map((step, i) => `<span class="yrs-tag !py-1 !px-2 !text-[11px] xl:!text-xs whitespace-nowrap bg-[#eef2ff] text-[#172b75] shrink-0">${i + 1}. ${esc(step)}</span>${i < s.flow.length - 1 ? '<span class="text-[#ea384c] font-bold !text-xs shrink-0">→</span>' : ''}`).join('')}
-                                </div>
+                            <!-- Compact Live Deliverable Summary Box -->
+                            <div class="bg-white border border-slate-200/80 rounded-xl px-4 py-3 mb-5 flex items-start gap-2.5">
+                                <i class="fas fa-layer-group text-[#172b75] mt-1 text-xs shrink-0"></i>
+                                <p class="svc-live-summary text-sm text-slate-600 leading-relaxed">
+                                    <strong class="text-slate-900">Standard Deliverables:</strong> ${esc(s.deliverables)}
+                                </p>
                             </div>
+                        </div>
+
+                        <!-- Bottom CTA Bar inside the Scope Container -->
+                        <div class="pt-4 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="flex flex-wrap items-center gap-3">
+                                <button type="button"
+                                        data-quote-selected
+                                        class="${isHighlighted ? 'btn-contrast' : 'btn-primary'}">
+                                    <i class="fas fa-paper-plane text-xs"></i>
+                                    <span class="quote-btn-label">Request Quote →</span>
+                                </button>
+                                <a href="https://wa.me/919840046168?text=${encodeURIComponent('Hi YRS Infotech, I am interested in ' + s.title + ' for my business. Can we discuss?')}"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   data-wa-selected
+                                   data-base-service="${esc(s.title)}"
+                                   class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#f0fdf4] text-[#15803d] hover:bg-[#16a34a] hover:text-white border border-[#bbf7d0] font-semibold transition">
+                                    <i class="fab fa-whatsapp text-base"></i>
+                                    <span>WhatsApp</span>
+                                </a>
+                            </div>
+
+                            <button type="button" data-toggle-all-tags class="text-sm font-medium text-[#172b75] hover:text-[#ea384c] underline underline-offset-4 self-start sm:self-center transition">
+                                Select all
+                            </button>
                         </div>
                     </div>
                 </div>
             </article>`;
         }).join('');
+
+        // Wire multi-select scope tag toggling and CTA synchronization on each service card
+        svcShowcaseList.querySelectorAll('[data-service-card]').forEach(card => {
+            const serviceTitle = card.dataset.serviceCard;
+            const chips = Array.from(card.querySelectorAll('.svc-scope-chip'));
+            const badge = card.querySelector('.svc-selected-badge');
+            const summaryEl = card.querySelector('.svc-live-summary');
+            const defaultSummaryHTML = summaryEl ? summaryEl.innerHTML : '';
+            const quoteBtn = card.querySelector('[data-quote-selected]');
+            const quoteLabel = card.querySelector('.quote-btn-label');
+            const waLink = card.querySelector('[data-wa-selected]');
+            const toggleAllBtn = card.querySelector('[data-toggle-all-tags]');
+
+            const syncCardSelection = () => {
+                const selected = chips
+                    .filter(c => c.getAttribute('aria-pressed') === 'true')
+                    .map(c => c.dataset.scopeTag);
+
+                if (badge) {
+                    badge.textContent = selected.length > 0 ? `${selected.length} Selected` : '0 Selected';
+                    badge.className = selected.length > 0
+                        ? 'svc-selected-badge yrs-tag bg-[#172b75] text-white border border-[#172b75]'
+                        : 'svc-selected-badge yrs-tag bg-white text-[#172b75] border border-[#c7d2fe]';
+                }
+
+                if (summaryEl) {
+                    summaryEl.innerHTML = selected.length > 0
+                        ? `<strong class="text-[#172b75]">Selected Scope (${selected.length}):</strong> ${selected.map(esc).join(' · ')}`
+                        : defaultSummaryHTML;
+                }
+
+                if (quoteLabel) {
+                    quoteLabel.textContent = selected.length > 0
+                        ? `Request Quote (${selected.length}) →`
+                        : 'Request Quote →';
+                }
+
+                if (waLink) {
+                    const waMsg = selected.length > 0
+                        ? `Hi YRS Infotech, I am interested in ${serviceTitle} (${selected.join(', ')}) for my business. Can we discuss?`
+                        : `Hi YRS Infotech, I am interested in ${serviceTitle} for my business. Can we discuss?`;
+                    waLink.href = `https://wa.me/919840046168?text=${encodeURIComponent(waMsg)}`;
+                }
+
+                if (toggleAllBtn) {
+                    toggleAllBtn.textContent = selected.length === chips.length ? 'Clear all' : 'Select all';
+                }
+            };
+
+            chips.forEach(chip => {
+                chip.addEventListener('click', () => {
+                    const nextState = chip.getAttribute('aria-pressed') !== 'true';
+                    chip.setAttribute('aria-pressed', nextState ? 'true' : 'false');
+                    const icon = chip.querySelector('.chip-state-icon');
+                    if (nextState) {
+                        chip.classList.remove('bg-white', 'text-[#172b75]', 'border-[#cbd5e1]');
+                        chip.classList.add('bg-[#172b75]', 'text-white', 'border-[#172b75]', 'shadow-xs');
+                        if (icon) {
+                            icon.classList.remove('fa-plus', 'text-[#ea384c]');
+                            icon.classList.add('fa-check', 'text-[#fde047]');
+                        }
+                    } else {
+                        chip.classList.remove('bg-[#172b75]', 'text-white', 'border-[#172b75]', 'shadow-xs');
+                        chip.classList.add('bg-white', 'text-[#172b75]', 'border-[#cbd5e1]');
+                        if (icon) {
+                            icon.classList.remove('fa-check', 'text-[#fde047]');
+                            icon.classList.add('fa-plus', 'text-[#ea384c]');
+                        }
+                    }
+                    syncCardSelection();
+                });
+            });
+
+            if (toggleAllBtn) {
+                toggleAllBtn.addEventListener('click', () => {
+                    const allSelected = chips.every(c => c.getAttribute('aria-pressed') === 'true');
+                    chips.forEach(chip => {
+                        const shouldSelect = !allSelected;
+                        chip.setAttribute('aria-pressed', shouldSelect ? 'true' : 'false');
+                        const icon = chip.querySelector('.chip-state-icon');
+                        if (shouldSelect) {
+                            chip.classList.remove('bg-white', 'text-[#172b75]', 'border-[#cbd5e1]');
+                            chip.classList.add('bg-[#172b75]', 'text-white', 'border-[#172b75]', 'shadow-xs');
+                            if (icon) {
+                                icon.classList.remove('fa-plus', 'text-[#ea384c]');
+                                icon.classList.add('fa-check', 'text-[#fde047]');
+                            }
+                        } else {
+                            chip.classList.remove('bg-[#172b75]', 'text-white', 'border-[#172b75]', 'shadow-xs');
+                            chip.classList.add('bg-white', 'text-[#172b75]', 'border-[#cbd5e1]');
+                            if (icon) {
+                                icon.classList.remove('fa-check', 'text-[#fde047]');
+                                icon.classList.add('fa-plus', 'text-[#ea384c]');
+                            }
+                        }
+                    });
+                    syncCardSelection();
+                });
+            }
+
+            if (quoteBtn) {
+                quoteBtn.addEventListener('click', () => {
+                    const selected = chips
+                        .filter(c => c.getAttribute('aria-pressed') === 'true')
+                        .map(c => c.dataset.scopeTag);
+                    requestService(serviceTitle, selected);
+                });
+            }
+        });
     }
 
-    window.requestService = serviceName => {
+    window.requestService = (serviceName, selectedScopes = []) => {
         const select = $('#ps');
         if (select) select.value = serviceName;
+        const msgBox = $('#pm');
+        if (msgBox && Array.isArray(selectedScopes) && selectedScopes.length > 0) {
+            msgBox.value = `Interested in ${serviceName}: ${selectedScopes.join(', ')}.`;
+        }
         openModal('projModal');
     };
 
@@ -476,21 +314,21 @@
                 <img src="${w.img}" onerror="this.onerror=null; this.src='${w.fallback}';" alt="${esc(w.title)} Website" loading="lazy" class="work-reveal-img">
                 <div class="work-reveal-scrim"></div>
 
-                <div class="work-reveal-body">
-                    <div class="work-reveal-details">
-                        <div class="work-reveal-details-inner">
-                            <div class="flex items-center gap-3.5 mb-5">
+                <div class="work-reveal-body w-full">
+                    <div class="work-reveal-details w-full">
+                        <div class="work-reveal-details-inner w-full">
+                            <div class="flex items-center gap-3.5 mb-4 min-h-[54px]">
                                 <div class="bg-white px-3 py-2 rounded-xl shadow-md shrink-0 flex items-center justify-center">
-                                    <img src="${w.logo}" alt="${esc(w.title)} Logo" loading="lazy" class="h-9 sm:h-10 w-auto max-w-[115px] object-contain">
+                                    <img src="${w.logo}" alt="${esc(w.title)} Logo" loading="lazy" class="h-9 w-auto max-w-[105px] object-contain">
                                 </div>
-                                <h3 class="font-display font-bold text-white text-xl sm:text-2xl tracking-tight leading-snug">${esc(w.title)}</h3>
+                                <h3 class="font-display font-bold text-white text-lg sm:text-xl tracking-tight leading-snug line-clamp-2">${esc(w.title)}</h3>
                             </div>
 
-                            <div class="pt-3.5 border-t border-white/20 flex items-center justify-between gap-3">
-                                <a href="${esc(w.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn-contrast !py-2.5 !px-4 !text-xs inline-flex items-center gap-1.5">
+                            <div class="pt-3.5 border-t border-white/25 flex items-center justify-between gap-3 w-full">
+                                <a href="${esc(w.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn-contrast !py-2.5 !px-4 inline-flex items-center gap-1.5 shrink-0">
                                     <span>View Website</span> <i class="fas fa-arrow-up-right-from-square text-[11px]"></i>
                                 </a>
-                                <button type="button" onclick="openWork(${i})" class="font-bold text-xs sm:text-sm text-white hover:text-[#fca5a5] inline-flex items-center gap-1.5 transition-colors">
+                                <button type="button" onclick="openWork(${i})" class="underline-link-hover font-semibold text-sm text-white bg-[#0b1644]/75 backdrop-blur-xs px-3 py-1.5 rounded-lg inline-flex items-center gap-1.5 shrink-0 ml-auto">
                                     <span>Full Details</span> <span>→</span>
                                 </button>
                             </div>
@@ -608,24 +446,23 @@
     const teamNextBtn = $('#teamNextBtn');
     if (teamTrack && D.TEAM_MEMBERS && D.TEAM_MEMBERS.length) {
         teamTrack.innerHTML = D.TEAM_MEMBERS.map(m => `
-            <article class="yrs-card overflow-hidden flex flex-col justify-between bg-white shrink-0 w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]">
-                <div>
-                    <div class="relative h-52 border-b border-slate-200 overflow-hidden bg-slate-50">
-                        ${m.photo
-                            ? `<img src="${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy" class="w-full h-full object-cover object-top">`
-                            : getTeamAnimatedAvatar(m.avatarStyle, m.name)
-                        }
-                        <span class="yrs-tag absolute bottom-3 left-3 bg-[#172b75] text-white !text-xs shadow-xs">${esc(m.dept)}</span>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="card-headline text-xl mb-1">${esc(m.name)}</h3>
-                        <p class="text-xs font-extrabold uppercase tracking-wider text-[#ea384c] mb-3">${esc(m.role)}</p>
-                        <p class="text-sm text-slate-600 leading-relaxed">${esc(m.bio)}</p>
-                    </div>
+            <article class="group team-reveal-card shrink-0 w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]" tabindex="0">
+                <div class="team-reveal-media">
+                    ${m.photo
+                        ? `<img src="${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy" class="w-full h-full object-cover object-top">`
+                        : getTeamAnimatedAvatar(m.avatarStyle, m.name)
+                    }
                 </div>
-                <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-100 text-xs font-bold text-[#172b75] flex items-center justify-between">
-                    <span><i class="fas fa-location-dot text-[#ea384c] mr-1.5"></i>Chennai Studio</span>
-                    <span class="text-slate-400">YRS Team</span>
+                <div class="team-reveal-scrim"></div>
+
+                <div class="team-reveal-body w-full">
+                    <div class="team-reveal-details w-full">
+                        <div class="team-reveal-details-inner w-full">
+                            <span class="yrs-tag !py-1 !px-2.5 !text-xs bg-[#ea384c] text-white mb-2.5 shadow-xs">${esc(m.dept)}</span>
+                            <h3 class="font-display font-bold text-white text-xl sm:text-2xl tracking-tight leading-snug">${esc(m.name)}</h3>
+                            <p class="text-sm font-semibold text-slate-100 mt-1">${esc(m.role)}</p>
+                        </div>
+                    </div>
                 </div>
             </article>
         `).join('');
@@ -687,7 +524,7 @@
                     <span class="yrs-tag absolute top-3 left-3 bg-[#172b75] text-white shadow-xs"><i class="fas fa-trophy mr-1 text-[10px] text-[#fde047]"></i> ${esc(a.year)}</span>
                 </div>
                 <div class="p-6 flex flex-col flex-1 bg-slate-50/40">
-                    <p class="text-xs font-extrabold uppercase tracking-wider text-[#ea384c] mb-1.5">${esc(a.org)}</p>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-[#ea384c] mb-1.5">${esc(a.org)}</p>
                     <h3 class="card-headline mb-2">${esc(a.title)}</h3>
                     <p class="text-base text-slate-700 leading-relaxed flex-1">${esc(a.desc)}</p>
                 </div>
@@ -789,7 +626,7 @@
                         <p class="text-xs text-[#172b75] font-semibold uppercase tracking-wider mt-1 mb-2">${esc(j.meta)}</p>
                         <p class="text-base text-slate-700">${esc(j.short)}</p>
                     </div>
-                    <button type="button" class="btn-primary shrink-0 !py-3 !px-5 !text-sm" onclick="openJob('${j.title.replace(/'/g, "\\'")}')">Apply now</button>
+                    <button type="button" class="btn-primary shrink-0 !py-3 !px-5" onclick="openJob('${j.title.replace(/'/g, "\\'")}')">Apply now</button>
                 </div>
                 <details class="mt-4 pt-3.5 border-t border-slate-100 text-sm text-slate-600" open>
                     <summary class="cursor-pointer font-semibold text-slate-800 hover:text-[#172b75] list-none inline-flex items-center gap-1.5 text-xs">

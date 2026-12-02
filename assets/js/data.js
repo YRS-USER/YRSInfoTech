@@ -15,7 +15,7 @@ window.YRS_DATA = {
             tagline: 'UI/UX · Responsive Websites · Custom Web Apps',
             headline: 'Turn first-time visitors into direct WhatsApp & phone enquiries.',
             challenge: 'Outdated, slow-loading websites lose mobile visitors within seconds and fail to build trust.',
-            short: 'We architect mobile-first Tamil and English websites, custom portals, and admin-managed platforms built for instant speed and effortless customer enquiries.',
+            short: 'Mobile-first Tamil and English websites, portals, and admin panels built for fast loading and direct enquiries.',
             bullets: [
                 'Bespoke UI/UX wireframes & responsive layouts tested across all smartphones',
                 'Custom business websites, B2B catalogs & self-managed admin panels',
@@ -25,8 +25,8 @@ window.YRS_DATA = {
             deliverables: 'Custom UI/UX design, mobile-first responsive build, WhatsApp & enquiry forms, SSL & post-launch support.',
             timeline: '2 – 4 Weeks',
             metric: 'Built to Convert',
-            mediaImg: 'assets/img/showcase/svc-web.webp',
-            mediaFallback: 'assets/img/hero/hero-home.webp',
+            mediaImg: 'assets/img/showcase/responsive-web-design-development-chennai.webp',
+            mediaFallback: 'assets/img/hero/yrs-infotech-chennai-digital-marketing-web-agency-hero.webp',
             mediaBadge: 'Web Engineering Studio',
             mediaCaption: 'Custom UI/UX, responsive Tamil & English websites, and admin-ready web apps'
         },
@@ -40,7 +40,7 @@ window.YRS_DATA = {
             tagline: 'SEO Management · Lead Generation · Paid Ads · Social Handling',
             headline: 'Rank higher on Google and bring qualified buyer leads every week.',
             challenge: 'Relying only on word-of-mouth or unoptimized boosted posts wastes budget without predictable leads.',
-            short: 'We combine local Google SEO Management, high-intent Google, Meta & LinkedIn Ads, and consistent social media handling to keep your sales pipeline active.',
+            short: 'Local Google SEO, high-intent Meta, LinkedIn & Google Ads, and active social media management for daily leads.',
             bullets: [
                 'Local SEO Management & Google Business Profile optimization for Chennai searches',
                 'Targeted Lead Generation funnels across Google Search, Meta & LinkedIn Ads',
@@ -50,8 +50,8 @@ window.YRS_DATA = {
             deliverables: 'SEO Management, Lead Generation campaigns, Meta/LinkedIn/Google Ads, Social Media Handling & monthly lead tracking.',
             timeline: 'Monthly Growth',
             metric: 'Consistent Daily Leads',
-            mediaImg: 'assets/img/showcase/svc-marketing.webp',
-            mediaFallback: 'assets/img/hero/hero-services.webp',
+            mediaImg: 'assets/img/showcase/seo-lead-generation-google-meta-ads-chennai.webp',
+            mediaFallback: 'assets/img/hero/web-design-seo-digital-marketing-services-chennai.webp',
             mediaBadge: 'Performance & SEO Desk',
             mediaCaption: 'Local SEO Management, Lead Generation, Paid Ads & Social Media Handling'
         },
@@ -65,7 +65,7 @@ window.YRS_DATA = {
             tagline: 'Videography · Reels · Brand Kit · Blogs · Print Collaterals',
             headline: 'Make your brand memorable in both Tamil and English—online and in print.',
             challenge: 'Generic stock visuals and inconsistent messaging fail to stand out in crowded local feeds.',
-            short: 'From brand logos, videography, and high-engagement reels to SEO blogs, banners, brochures, and visiting cards, our studio crafts cohesive visual storytelling.',
+            short: 'Logos, brand kits, videography, reels, SEO blogs, banners, brochures, and visiting cards in Tamil and English.',
             bullets: [
                 'On-location videography, scroll-stopping reels & festival/offer poster campaigns',
                 'Logo design, complete brand kits, banners & print collaterals (brochures, pamphlets, cards)',
@@ -75,8 +75,8 @@ window.YRS_DATA = {
             deliverables: 'Content Creation, Videography, Posters & Reels, Banners, Logo & Brand Kit, Blogs, Visiting Cards & Brochures.',
             timeline: 'Campaign / Monthly',
             metric: 'Tamil & English Studio',
-            mediaImg: 'assets/img/showcase/svc-creative.webp',
-            mediaFallback: 'assets/img/hero/hero-our-works.webp',
+            mediaImg: 'assets/img/showcase/bilingual-tamil-english-branding-reels-studio.webp',
+            mediaFallback: 'assets/img/hero/yrs-infotech-client-websites-portfolio-showcase.webp',
             mediaBadge: 'Bilingual Creative Studio',
             mediaCaption: 'Videography, reels, brand kits, blogs, brochures & Tamil/English creatives'
         }
@@ -84,59 +84,14 @@ window.YRS_DATA = {
 
     CLIENT_WEBSITES: [
         {
-            title: 'Jasss Ladies Hostel',
-            icon: 'fa-building',
-            cat: 'Hospitality & Ladies Hostel Website',
-            service: 'Web Design and Development',
-            liveUrl: 'https://jasssladieshostel.com/',
-            logo: 'assets/img/client/jasss-ladies-hostel.webp',
-            img: 'assets/img/works/jasss-ladies-hostel.webp',
-            fallback: 'assets/img/hero/hero-our-works.webp',
-            approach: 'Jasss Ladies Hostel wanted a warm, welcoming digital identity tailored specifically for female students and working professionals.',
-            output: 'We crafted a lovely pink-themed responsive website highlighting room amenities, safety standards, and direct admission enquiries.',
-            summary: 'Approaching their need for a warm, female-friendly brand presence, we delivered a lovely pink-themed responsive website showcasing rooms, safety amenities, and direct admission enquiries.',
-            deliverables: ['Custom pink-themed UI/UX design', 'Room facilities, safety & gallery showcase', 'Mobile-first responsive build & direct enquiry flow'],
-            tools: ['Pink-Themed UI/UX', 'Responsive Web Design', 'Mobile-First', 'Direct Enquiries']
-        },
-        {
-            title: 'RedAnt Studio LLP',
-            icon: 'fa-compass-drafting',
-            cat: 'Architectural Design Studio & Admin Panel',
-            service: 'Web Design and Development',
-            liveUrl: 'https://redantstudiollp.com/',
-            logo: 'assets/img/client/redant-studio.webp',
-            img: 'assets/img/works/redant-studio.webp',
-            fallback: 'assets/img/showcase/svc-web.webp',
-            approach: 'As a pioneering architectural design studio, RedAnt Studio LLP needed an authoritative online portfolio alongside easy self-service content updates.',
-            output: 'We engineered a refined architectural showcase website paired with a custom admin panel so their team can publish and manage new works effortlessly.',
-            summary: 'Built for a pioneering architectural design studio, we delivered a refined portfolio website where clients explore RedAnt Studio works, backed by a custom admin panel for effortless updates.',
-            deliverables: ['Architectural portfolio & project showcase', 'Custom admin panel for managing studio works', 'High-resolution visual presentation & responsive layout'],
-            tools: ['Web Architecture', 'Custom Admin Panel', 'Portfolio Showcase', 'Responsive UI']
-        },
-        {
-            title: 'Krio Decors',
-            icon: 'fa-couch',
-            cat: 'Exploratory Interior Design Experience',
-            service: 'Web Design and Development',
-            liveUrl: 'http://demo.kriodecors.com/',
-            logo: 'assets/img/client/krio-decors.webp',
-            img: 'assets/img/works/krio-decors.webp',
-            fallback: 'assets/img/hero/hero-our-works.webp',
-            approach: 'Rather than following a conventional grid template, Krio Decors wanted their interior design space to feel immersive and creatively distinct.',
-            output: 'We explored unconventional spatial layouts and interactive visual flows, giving visitors an engaging, exploratory interior design experience.',
-            summary: 'Moving beyond traditional website templates for an interior design space, we explored bold non-traditional layouts to give visitors an interactive, exploratory browsing experience.',
-            deliverables: ['Exploratory non-traditional layout architecture', 'Curated interior space storytelling & galleries', 'Interactive visual navigation across devices'],
-            tools: ['Exploratory UI/UX', 'Custom Layouts', 'Interior Showcase', 'Interactive Flow']
-        },
-        {
             title: 'Access HRS Solutions',
             icon: 'fa-users-gear',
             cat: 'Website & Logo Redesign with Animations',
             service: 'Web Design and Development',
             liveUrl: 'http://accesshr.yrsinfotech.com/',
-            logo: 'assets/img/client/access-hrs-solutions.webp',
-            img: 'assets/img/works/access-hrs-solutions.webp',
-            fallback: 'assets/img/showcase/svc-web.webp',
+            logo: 'assets/img/client/access-hrs-solutions-logo.webp',
+            img: 'assets/img/works/access-hrs-solutions-corporate-hr-website-design.webp',
+            fallback: 'assets/img/hero/web-design-seo-digital-marketing-services-chennai.webp',
             approach: 'Access HRS Solutions needed a complete brand refresh—modernizing both their visual mark and their digital presence for corporate HR clients.',
             output: 'We redesigned their logo from the ground up and built a polished, professional corporate website elevated with smooth interactive animations.',
             summary: 'We reimagined both their logo and web presence from the ground up, delivering a sharp corporate HR website enhanced with smooth interactive animations.',
@@ -144,14 +99,29 @@ window.YRS_DATA = {
             tools: ['Logo Redesign', 'Interactive Animations', 'Corporate Web Design', 'UI/UX']
         },
         {
+            title: 'RedAnt Studio LLP',
+            icon: 'fa-compass-drafting',
+            cat: 'Architectural Design Studio & Admin Panel',
+            service: 'Web Design and Development',
+            liveUrl: 'https://redantstudiollp.com/',
+            logo: 'assets/img/client/redant-studio-llp-logo.webp',
+            img: 'assets/img/works/redant-studio-llp-architecture-portfolio-website.webp',
+            fallback: 'assets/img/hero/yrs-infotech-client-websites-portfolio-showcase.webp',
+            approach: 'As a pioneering architectural design studio, RedAnt Studio LLP needed an authoritative online portfolio alongside easy self-service content updates.',
+            output: 'We engineered a refined architectural showcase website paired with a custom admin panel so their team can publish and manage new works effortlessly.',
+            summary: 'Built for a pioneering architectural design studio, we delivered a refined portfolio website where clients explore RedAnt Studio works, backed by a custom admin panel for effortless updates.',
+            deliverables: ['Architectural portfolio & project showcase', 'Custom admin panel for managing studio works', 'High-resolution visual presentation & responsive layout'],
+            tools: ['Web Architecture', 'Custom Admin Panel', 'Portfolio Showcase', 'Responsive UI']
+        },
+        {
             title: 'Om Sri Steel',
             icon: 'fa-industry',
             cat: 'Corporate Website & Brand Logo Redesign',
             service: 'Web Design and Development',
             liveUrl: 'https://www.omsristeeltraaders.com/',
-            logo: 'assets/img/client/om-sri-steel.webp',
-            img: 'assets/img/works/om-sri-steel.webp',
-            fallback: 'assets/img/showcase/svc-web.webp',
+            logo: 'assets/img/client/om-sri-steel-traaders-logo.webp',
+            img: 'assets/img/works/om-sri-steel-traaders-industrial-b2b-website.webp',
+            fallback: 'assets/img/hero/yrs-infotech-chennai-digital-marketing-web-agency-hero.webp',
             approach: 'Om Sri Steel sought a stronger, modern B2B brand identity that reflects reliability and scale in the steel trading industry.',
             output: 'We redesigned both their company logo and full website, organizing product lines and trade enquiry touchpoints into a crisp, trustworthy platform.',
             summary: 'To modernize their industrial market presence, we redesigned both the Om Sri Steel logo and their full corporate website with clear product navigation and trade enquiry flows.',
@@ -159,14 +129,44 @@ window.YRS_DATA = {
             tools: ['Website Redesign', 'Logo Redesign', 'B2B Structure', 'Responsive Build']
         },
         {
+            title: 'Krio Decors',
+            icon: 'fa-couch',
+            cat: 'Exploratory Interior Design Experience',
+            service: 'Web Design and Development',
+            liveUrl: 'http://demo.kriodecors.com/',
+            logo: 'assets/img/client/krio-decors-chennai-logo.webp',
+            img: 'assets/img/works/krio-decors-interior-design-website-chennai.webp',
+            fallback: 'assets/img/showcase/bilingual-tamil-english-branding-reels-studio.webp',
+            approach: 'Rather than following a conventional grid template, Krio Decors wanted their interior design space to feel immersive and creatively distinct.',
+            output: 'We explored unconventional spatial layouts and interactive visual flows, giving visitors an engaging, exploratory interior design experience.',
+            summary: 'Moving beyond traditional website templates for an interior design space, we explored bold non-traditional layouts to give visitors an interactive, exploratory browsing experience.',
+            deliverables: ['Exploratory non-traditional layout architecture', 'Curated interior space storytelling & galleries', 'Interactive visual navigation across devices'],
+            tools: ['Exploratory UI/UX', 'Custom Layouts', 'Interior Showcase', 'Interactive Flow']
+        },
+        {
+            title: 'Jasss Ladies Hostel',
+            icon: 'fa-building',
+            cat: 'Hospitality & Ladies Hostel Website',
+            service: 'Web Design and Development',
+            liveUrl: 'https://jasssladieshostel.com/',
+            logo: 'assets/img/client/jasss-ladies-hostel-chennai-logo.webp',
+            img: 'assets/img/works/jasss-ladies-hostel-accommodation-website-chennai.webp',
+            fallback: 'assets/img/showcase/responsive-web-design-development-chennai.webp',
+            approach: 'Jasss Ladies Hostel wanted a warm, welcoming digital identity tailored specifically for female students and working professionals.',
+            output: 'We crafted a lovely pink-themed responsive website highlighting room amenities, safety standards, and direct admission enquiries.',
+            summary: 'Approaching their need for a warm, female-friendly brand presence, we delivered a lovely pink-themed responsive website showcasing rooms, safety amenities, and direct admission enquiries.',
+            deliverables: ['Custom pink-themed UI/UX design', 'Room facilities, safety & gallery showcase', 'Mobile-first responsive build & direct enquiry flow'],
+            tools: ['Pink-Themed UI/UX', 'Responsive Web Design', 'Mobile-First', 'Direct Enquiries']
+        },
+        {
             title: 'Arch 4S Design',
             icon: 'fa-drafting-compass',
             cat: 'Architecture & Spatial Design Website',
             service: 'Web Design and Development',
-            liveUrl: 'http://arch4s.yrsinfotech.com/',
-            logo: 'assets/img/client/arch-4s-design.webp',
-            img: 'assets/img/works/arch-4s-design.webp',
-            fallback: 'assets/img/showcase/svc-web.webp',
+            liveUrl: 'http://demo.arch4sdesign.com/',
+            logo: 'assets/img/client/arch-4s-design-studio-logo.webp',
+            img: 'assets/img/works/arch-4s-design-architectural-studio-website.webp',
+            fallback: 'assets/img/hero/yrs-infotech-west-mambalam-chennai-agency-team.webp',
             approach: 'Arch 4S Design needed a dedicated digital studio presence to present their architectural concepts, spatial planning, and completed projects.',
             output: 'We designed and built a clean, structured website tailored to highlight their architectural craft and connect prospective clients directly with their studio.',
             summary: 'We created a clean, contemporary website for Arch 4S Design tailored to showcase their architectural projects, design philosophy, and client consultation workflow.',
@@ -180,80 +180,72 @@ window.YRS_DATA = {
             year: '13 Jul 2024',
             title: 'Highest Business Achiever Award',
             org: 'Tamizhar Varthaga Vanigam · Chapter 14',
-            img: 'assets/img/achievements/highest-business-achiever.webp',
-            fallback: 'assets/img/achievements/highest-business-achiever.webp',
-            desc: 'Awarded to Thiru. S. Murugesan (Director, YRS Infotech) for achieving the highest business volume and client growth milestone on 13 July 2024.'
+            img: 'assets/img/achievements/yrs-infotech-highest-business-achiever-award-2024.webp',
+            fallback: 'assets/img/achievements/yrs-infotech-highest-business-achiever-award-2024.webp',
+            desc: 'Awarded to Thiru. S. Murugesan (Director, YRS Infotech) for highest business volume and client growth on 13 July 2024.'
         },
         {
             year: 'Jul – Dec 2025',
             title: 'Highest One-to-One Networking Achiever',
             org: 'CNI Confluence 2026 · CNI Chennai Ultimate',
-            img: 'assets/img/achievements/highest-one-to-one.webp',
-            fallback: 'assets/img/achievements/highest-one-to-one.webp',
-            desc: 'Presented to Mr. Nishanth (Director, YRS Infotech) at CNI Confluence 2026 in recognition of recording the Highest One-to-One business collaborations for July – December 2025.'
+            img: 'assets/img/achievements/yrs-infotech-highest-one-to-one-achiever-cni-2026.webp',
+            fallback: 'assets/img/achievements/yrs-infotech-highest-one-to-one-achiever-cni-2026.webp',
+            desc: 'Presented to Mr. Nishanth (Director, YRS Infotech) at CNI Confluence 2026 for Highest One-to-One collaborations (Jul – Dec 2025).'
         },
         {
             year: '06 Jan 2026',
             title: 'Feature Presenter / Business Presenter',
             org: 'CNI Chennai Ultimate · Construction Network of India',
-            img: 'assets/img/achievements/feature-presenter-2026.webp',
-            fallback: 'assets/img/achievements/feature-presenter-2026.webp',
-            desc: 'Honored to Mr. Nishanth (YRS Infotech) by CNI Chennai Ultimate for the tenure of January to June 2026, recognizing leadership and business presentation excellence.'
+            img: 'assets/img/achievements/yrs-infotech-feature-business-presenter-cni-2026.webp',
+            fallback: 'assets/img/achievements/yrs-infotech-feature-business-presenter-cni-2026.webp',
+            desc: 'Honored to Mr. Nishanth (YRS Infotech) by CNI Chennai Ultimate for business presentation leadership (Jan – Jun 2026).'
         }
     ],
 
     TEAM_MEMBERS: [
         {
-            name: 'Karthik Subramanian',
-            role: 'Lead Full-Stack Web Developer',
-            dept: 'Web Engineering',
+            name: 'Santhosh Kumar',
+            role: 'Team Lead Digital Marketing',
+            dept: 'Digital Marketing',
             avatarStyle: 'dev-male',
             photo: '',
-            bio: 'Architects responsive Tamil & English websites, custom admin panels, and fast Core Web Vitals builds.'
+            bio: 'Leads SEO management, paid ad funnels, and data-driven growth campaigns.'
         },
         {
-            name: 'Priya Dharshini',
-            role: 'Senior Digital Marketing Strategist',
-            dept: 'SEO & Paid Ads',
-            avatarStyle: 'mkt-female',
-            photo: '',
-            bio: 'Leads Google Search, Meta & LinkedIn lead generation campaigns and local Chennai SEO rankings.'
-        },
-        {
-            name: 'Aravind Raj',
-            role: 'UI/UX & Brand Identity Designer',
-            dept: 'Design Studio',
+            name: 'Dhanasekhar',
+            role: 'Designer & Web Developer',
+            dept: 'Design & Web',
             avatarStyle: 'design-male',
             photo: '',
-            bio: 'Crafts modern visual systems, logos, brand kits, and print collaterals for growing Tamil Nadu brands.'
+            bio: 'Combines responsive web engineering with clean brand interface design.'
         },
         {
-            name: 'Divya Bharathi',
-            role: 'Bilingual Content & Reels Lead',
-            dept: 'Tamil & English Content',
-            avatarStyle: 'content-female',
-            photo: '',
-            bio: 'Writes high-converting Tamil and English ad copy, video scripts, blogs, and social storytelling.'
-        },
-        {
-            name: 'Sathish Kumar',
-            role: 'Video Editor & Motion Specialist',
-            dept: 'Videography & Reels',
+            name: 'Jeyachandiran',
+            role: 'Web Developer',
+            dept: 'Web Development',
             avatarStyle: 'video-male',
             photo: '',
-            bio: 'Produces commercial shoots, Instagram reels, and crisp motion graphics for brand campaigns.'
+            bio: 'Builds fast, mobile-first websites and custom web applications.'
         },
         {
-            name: 'Ananya Krishnan',
-            role: 'Client Success & Account Coordinator',
-            dept: 'Client Relations',
-            avatarStyle: 'client-female',
+            name: 'Kaviya',
+            role: 'UX/UI Designer',
+            dept: 'UI/UX Design',
+            avatarStyle: 'mkt-female',
             photo: '',
-            bio: 'Coordinates project milestones, monthly ROI reports, and direct WhatsApp support from West Mambalam.'
+            bio: 'Crafts intuitive user journeys, wireframes, and modern digital interfaces.'
+        },
+        {
+            name: 'Abinaya',
+            role: 'Designer',
+            dept: 'Creative Design',
+            avatarStyle: 'content-female',
+            photo: '',
+            bio: 'Designs brand visuals, social creatives, and marketing collaterals.'
         }
     ],
 
-        TESTIMONIALS: [
+    TESTIMONIALS: [
         {
             quote: '“Referred website design. Good handling and kind service, super.”',
             author: 'Ruban, GenGreen',
@@ -314,7 +306,7 @@ window.YRS_DATA = {
             b: [
                 'Claim and complete your Google Business Profile with correct categories, hours, photos and services.',
                 'Keep your business name, address and phone number identical on your website, social pages and directories.',
-                'Ask every happy customer for a review and reply to each one. Add area names, such as West Mambalam or Saidapet, naturally to your service pages.'
+                'Ask every happy customer for a review and reply to each one. Add area names, such as West Mambalam or T. Nagar, naturally to your service pages.'
             ]
         },
         {
@@ -360,20 +352,20 @@ window.YRS_DATA = {
     ],
 
     CLIENT_LOGOS: [
-        'pm-developers',
-        'shiningbot',
-        'jasss-ladies-hostel',
-        'access-hrs-solutions',
-        'hayagriva-consultancy',
-        'svk-office-needs',
-        'om-sri-steel',
-        'arch-4s-design',
-        'interio-kitch-n-decor',
-        'sreeka-fashions',
-        'anu-krishna',
-        'redant-studio',
-        'absco',
-        'krio-decors',
-        'sihra-southern-region'
+        'pm-developers-chennai-logo',
+        'shiningbot-logo',
+        'jasss-ladies-hostel-chennai-logo',
+        'access-hrs-solutions-logo',
+        'hayagriva-consultancy-logo',
+        'svk-office-needs-chennai-logo',
+        'om-sri-steel-traaders-logo',
+        'arch-4s-design-studio-logo',
+        'interio-kitch-n-decor-logo',
+        'sreeka-fashions-chennai-logo',
+        'anu-krishna-logo',
+        'redant-studio-llp-logo',
+        'absco-logo',
+        'krio-decors-chennai-logo',
+        'sihra-southern-region-logo'
     ]
 };
