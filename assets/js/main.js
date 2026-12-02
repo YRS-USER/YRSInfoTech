@@ -3,9 +3,10 @@
     const $ = s => document.querySelector(s);
     const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-    /* Sticky Topbar Shadow */
+    /* Sticky Topbar Shadow (bind once across SPA navigations) */
     const hdr = $('#siteHeader');
-    if (hdr) {
+    if (hdr && !window.__yrsScrollBound) {
+        window.__yrsScrollBound = true;
         const onScroll = () => hdr.classList.toggle('scrolled', window.scrollY > 8);
         window.addEventListener('scroll', onScroll, { passive: true });
         onScroll();

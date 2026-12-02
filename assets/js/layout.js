@@ -1,6 +1,7 @@
 (function () {
-    // Premium Brand Identity Splash Animation (Actual YRS Infotech Logo Geometry -> Seamless Header Dock)
-    if (!document.getElementById('yrsSplash')) {
+    // Premium Brand Identity Splash Animation (Homepage Only — Never Plays When Switching Pages)
+    const isHomePage = (document.body && document.body.dataset.page === 'home');
+    if (isHomePage && !document.getElementById('yrsSplash')) {
         const splash = document.createElement('div');
         splash.id = 'yrsSplash';
         splash.className = 'yrs-splash';
@@ -69,7 +70,7 @@
 
             <!-- Subtle Studio Caption & Sleek Continuous Hairline -->
             <div class="yrs-splash-footer" aria-hidden="true">
-                <p class="yrs-splash-caption">Chennai · Built to Convert</p>
+                <p class="yrs-splash-caption">Chennai · Digital Growth Studio</p>
                 <div class="yrs-splash-line-track">
                     <div class="yrs-splash-line-fill"></div>
                 </div>
@@ -146,16 +147,7 @@
             });
         };
 
-        const navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-        const isReload = navEntry ? navEntry.type === 'reload' : false;
-        const alreadySeen = !isReload && sessionStorage.getItem('yrs_splash_seen') === '1';
-        sessionStorage.setItem('yrs_splash_seen', '1');
-
-        if (alreadySeen) {
-            splash.classList.add('is-repeat');
-        }
-        // Reload/first visit (0.78x rate): Infotech finishes at ~1.90s -> docks at 2.25s; repeat navigation (0.56x rate): finishes at ~1.37s -> docks at 1.62s
-        const dockDelay = alreadySeen ? 1620 : 2250;
+        const dockDelay = 2250;
 
         if (document.readyState === 'complete') {
             setTimeout(dockLogoIntoHeader, dockDelay);
@@ -393,4 +385,154 @@
         </div>`;
     }
 
+})();
+
+
+/* ==================== ZERO-RELOAD SMOOTH CLIENT-SIDE PAGE NAVIGATION ==================== */
+(function () {
+    if (!window.history || !window.fetch || !window.DOMParser) return;
+
+    const LOCAL_PAGES = new Set([
+        '', 'index.html', 'services.html', 'our-works.html', 'about.html', 'careers.html', 'contact.html'
+    ]);
+
+    let isNavigating = false;
+
+    const getCleanFileName = (urlObj) => {
+        const parts = urlObj.pathname.split('/');
+        return parts[parts.length - 1] || 'index.html';
+    };
+
+    const syncActiveNav = (newPageKey) => {
+        document.body.dataset.page = newPageKey;
+        document.querySelectorAll('.nav-link').forEach(link => {
+            const href = link.getAttribute('href') || '';
+            const key = href === 'index.html' ? 'home' : href.replace('.html', '');
+            link.classList.toggle('active', key === newPageKey);
+        });
+        document.querySelectorAll('.mob-nav-link').forEach(link => {
+            const href = link.getAttribute('href') || '';
+            const key = href === 'index.html' ? 'home' : href.replace('.html', '');
+            link.classList.toggle('active', key === newPageKey);
+        });
+    };
+
+    const reinitDynamicWidgets = () => {
+        // Re-run main.js dynamic renderers (client marquee, service scope builder, works, team slider, achievements, testimonials, counters, reveal observer)
+        const oldMain = document.querySelector('script[src="assets/js/main.js"]');
+        if (oldMain) {
+            const freshScript = document.createElement('script');
+            freshScript.src = 'assets/js/main.js';
+            oldMain.replaceWith(freshScript);
+        }
+    };
+
+    const navigateWithoutReload = async (targetUrl, pushState = true) => {
+        if (isNavigating) return;
+        isNavigating = true;
+
+        try {
+            const res = await fetch(targetUrl.href, { credentials: 'same-origin' });
+            if (!res.ok) {
+                window.location.href = targetUrl.href;
+                return;
+            }
+            const htmlText = await res.text();
+            const doc = new DOMParser().parseFromString(htmlText, 'text/html');
+            const incomingMain = doc.querySelector('main#main');
+            const currentMain = document.querySelector('main#main');
+
+            if (!incomingMain || !currentMain) {
+                window.location.href = targetUrl.href;
+                return;
+            }
+
+            if (typeof window.closeMobileMenu === 'function') {
+                window.closeMobileMenu();
+            }
+
+            // Smooth subtle fade swap of <main> without touching the header or re-triggering splash
+            currentMain.style.transition = 'opacity 0.16s ease';
+            currentMain.style.opacity = '0.25';
+
+            await new Promise(r => setTimeout(r, 140));
+
+            document.title = doc.title || document.title;
+            const newPageKey = (doc.body && doc.body.dataset.page) || 'home';
+            currentMain.innerHTML = incomingMain.innerHTML;
+            syncActiveNav(newPageKey);
+
+            // Execute any page-specific inline scripts inside the fetched document (e.g. contact.html map switcher)
+            doc.querySelectorAll('body > script:not([src])').forEach(s => {
+                const inlineScript = document.createElement('script');
+                inlineScript.textContent = s.textContent;
+                document.body.appendChild(inlineScript);
+                inlineScript.remove();
+            });
+
+            if (pushState) {
+                window.history.pushState({ url: targetUrl.href }, '', targetUrl.href);
+            }
+
+            reinitDynamicWidgets();
+
+            if (targetUrl.hash) {
+                const targetEl = document.querySelector(targetUrl.hash);
+                if (targetEl) {
+                    targetEl.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    window.scrollTo({ top: 0, behavior: 'instant' });
+                }
+            } else {
+                window.scrollTo({ top: 0, behavior: 'instant' });
+            }
+
+            requestAnimationFrame(() => {
+                currentMain.style.opacity = '1';
+                setTimeout(() => {
+                    currentMain.style.transition = '';
+                    currentMain.style.opacity = '';
+                }, 180);
+            });
+        } catch (err) {
+            window.location.href = targetUrl.href;
+        } finally {
+            isNavigating = false;
+        }
+    };
+
+    document.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const anchor = e.target.closest('a[href]');
+        if (!anchor) return;
+        if (anchor.target === '_blank' || anchor.hasAttribute('download')) return;
+
+        const rawHref = anchor.getAttribute('href');
+        if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:') || rawHref.startsWith('javascript:')) return;
+
+        let urlObj;
+        try {
+            urlObj = new URL(anchor.href, window.location.href);
+        } catch (_) {
+            return;
+        }
+
+        if (urlObj.origin !== window.location.origin) return;
+        const fileName = getCleanFileName(urlObj);
+        if (!LOCAL_PAGES.has(fileName)) return;
+
+        // If staying on the exact same page with only a hash change, let default smooth scroll handle it
+        if (urlObj.pathname === window.location.pathname) return;
+
+        e.preventDefault();
+        navigateWithoutReload(urlObj, true);
+    });
+
+    window.addEventListener('popstate', () => {
+        const urlObj = new URL(window.location.href);
+        const fileName = getCleanFileName(urlObj);
+        if (LOCAL_PAGES.has(fileName)) {
+            navigateWithoutReload(urlObj, false);
+        }
+    });
 })();
