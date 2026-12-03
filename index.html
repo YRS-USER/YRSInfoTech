@@ -11,6 +11,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Zalando+Sans+Expanded:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preload" as="audio" href="assets/audio/yrs-infotech-brand-intro.mp3" type="audio/mpeg">
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body id="top" data-page="home">
@@ -52,7 +53,7 @@
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6">
                     <div class="group yrs-card bg-white p-4 sm:px-7 sm:py-6 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 min-w-0">
                         <div class="min-w-0">
-                            <span class="block font-semibold text-[#172b75] leading-none" data-counter="8" data-suffix="+">0+</span>
+                            <span class="block font-semibold text-[#172b75] leading-none" data-counter="25" data-suffix="+">0+</span>
                             <p class="font-medium text-slate-700 mt-2">Years in Chennai</p>
                         </div>
                         <span class="svc-icon-pop w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[#eef2ff] text-[#172b75] group-hover:bg-[#ea384c] group-hover:text-white flex items-center justify-center shrink-0 transition-colors"><i class="fas fa-award text-sm sm:text-base"></i></span>
@@ -66,7 +67,7 @@
                     </div>
                     <div class="group yrs-card bg-white p-4 sm:px-7 sm:py-6 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 min-w-0">
                         <div class="min-w-0">
-                            <span class="block font-semibold text-[#172b75] leading-none" data-counter="50" data-suffix="+">0+</span>
+                            <span class="block font-semibold text-[#172b75] leading-none" data-counter="150" data-suffix="+">0+</span>
                             <p class="font-medium text-slate-700 mt-2">Projects Delivered</p>
                         </div>
                         <span class="svc-icon-pop w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[#eef2ff] text-[#172b75] group-hover:bg-[#ea384c] group-hover:text-white flex items-center justify-center shrink-0 transition-colors"><i class="fas fa-laptop-code text-sm sm:text-base"></i></span>
@@ -205,19 +206,17 @@
             </div>
         </section>
 
-        <!-- CLIENT FEEDBACK -->
-        <section class="yrs-light-pattern-section py-14 md:py-16 bg-slate-50 border-b border-slate-200">
+        <!-- GOOGLE REVIEWS & CLIENT FEEDBACK -->
+        <section id="googleReviewsSection" class="yrs-light-pattern-section py-14 md:py-16 bg-slate-50 border-b border-slate-200">
             <div class="container-yrs">
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 reveal">
                     <div>
-                        <span class="eyebrow-label mb-3">Testimonials</span>
+                        <span class="eyebrow-label mb-3">Google Reviews · Client Feedback</span>
                         <h2 class="section-headline">Trusted Across Tamil Nadu.</h2>
                     </div>
-                    <a href="about.html" class="underline-link-hover underline-link-blue self-start md:self-auto font-semibold text-base sm:text-lg text-[#172b75]">
-                        Achievements &amp; Leadership →
-                    </a>
+                    <a href="about.html" class="underline-link-hover underline-link-blue self-start md:self-auto font-semibold text-base sm:text-lg text-[#172b75]">Achievements &amp; Leadership →</a>
                 </div>
-                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 reveal-group" id="testimonialsGrid"></div>
+                <div id="yrsGoogleReviewsMount"></div>
             </div>
         </section>
 

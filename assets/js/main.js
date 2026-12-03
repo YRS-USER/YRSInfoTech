@@ -533,25 +533,141 @@
         `).join('');
     }
 
-    /* Testimonials Grid */
-    const testimonialsGrid = $('#testimonialsGrid');
-    if (testimonialsGrid && D.TESTIMONIALS) {
-        testimonialsGrid.innerHTML = D.TESTIMONIALS.map(item => `
-            <figure class="yrs-card p-5 flex flex-col">
-                <div class="flex items-center justify-between mb-3">
-                    <span class="w-8 h-8 rounded-lg bg-[#eef2ff] text-[#172b75] flex items-center justify-center text-xs"><i class="fas fa-quote-left"></i></span>
-                    <span class="text-[11px] font-semibold text-[#172b75]"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+    /* Google Reviews & Client Feedback Section (YRS-Styled Cards + Show More Button + Working Google Maps Review Link) */
+    const reviewsMount = $('#yrsGoogleReviewsMount');
+    if (reviewsMount && D.TESTIMONIALS) {
+        const cfg = D.GOOGLE_REVIEWS_CONFIG || {};
+        const mapsUrl = cfg.googleMapsReviewsUrl || 'https://www.google.com/maps/place/YRS+infotech+-+Head+Office/@13.0278802,80.2181884,17z/data=!4m8!3m7!1s0x3a5267a0509f6e81:0x687ffcfe551e37e9!8m2!3d13.0278802!4d80.2181884!9m1!1b1!16s%2Fg%2F11j4ldmx9b?entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D';
+        const writeReviewUrl = cfg.googleWriteReviewUrl || mapsUrl;
+        let showAllReviews = false;
+
+        const googleGIcon = `
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+                <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+            </svg>`;
+
+        const starsHtml = (count = 5) => Array.from({ length: count }, () =>
+            '<i class="fas fa-star text-[#ea9d16]"></i>'
+        ).join('');
+
+        const initials = name => String(name || 'Y')
+            .replace(/[^a-zA-Z0-9 ]/g, '')
+            .trim()
+            .split(/\s+/)
+            .slice(0, 2)
+            .map(w => w[0])
+            .join('')
+            .toUpperCase() || 'YR';
+
+        const renderReviewsView = () => {
+            const allList = D.TESTIMONIALS;
+            const visibleList = showAllReviews ? allList : allList.slice(0, 6);
+            const remainingCount = Math.max(0, allList.length - 6);
+
+            reviewsMount.innerHTML = `
+                <!-- Google Rating Summary Bar -->
+                <div class="yrs-card bg-white p-5 sm:p-6 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                    <div class="flex flex-wrap items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-[#eef2ff] border border-[#c7d2fe] flex items-center justify-center">
+                            ${googleGIcon}
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <span class="font-display font-semibold text-xl sm:text-2xl text-[#172b75]">${esc(cfg.rating || '5.0')}</span>
+                                <span class="flex items-center gap-1 text-sm">${starsHtml(5)}</span>
+                                <a href="${esc(mapsUrl)}" target="_blank" rel="noopener noreferrer" class="yrs-tag bg-[#eef2ff] text-[#172b75] hover:bg-[#172b75] hover:text-white transition">
+                                    Verified Google Reviews (${esc(cfg.totalReviews || 51)}) ↗
+                                </a>
+                            </div>
+                            <p class="text-sm text-slate-600 mt-1">
+                                <strong class="text-slate-900">${esc(cfg.businessName || 'YRS infotech - Head Office')}</strong> · ${esc(cfg.location || 'West Mambalam, Chennai')}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <a href="${esc(writeReviewUrl)}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:border-[#172b75] text-sm font-semibold text-[#172b75] transition shadow-2xs">
+                            ${googleGIcon}
+                            <span>Write a Review on Google</span>
+                            <i class="fas fa-arrow-up-right-from-square text-xs opacity-75"></i>
+                        </a>
+                    </div>
                 </div>
-                <blockquote class="text-slate-800 text-base mb-5 flex-1 leading-relaxed">${esc(item.quote)}</blockquote>
-                <figcaption class="font-bold text-slate-900 text-base border-t border-slate-100 pt-3.5">
-                    ${esc(item.author)}
-                    <span class="block font-medium text-sm text-slate-500 mt-0.5">${esc(item.location)}</span>
-                </figcaption>
-            </figure>
-        `).join('');
+
+                <!-- YRS-Styled Google Review Cards Grid -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    ${visibleList.map((item, idx) => `
+                        <article class="yrs-card bg-white p-5 sm:p-6 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-3.5">
+                                    <div class="flex items-center gap-1 text-xs">${starsHtml(item.rating || 5)}</div>
+                                    <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-500">
+                                        ${googleGIcon}
+                                        <span>Google</span>
+                                    </span>
+                                </div>
+                                <blockquote class="text-slate-800 text-base leading-relaxed mb-5">
+                                    ${esc(item.quote)}
+                                </blockquote>
+                            </div>
+                            <div class="pt-3.5 border-t border-slate-100 flex items-center justify-between gap-3">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <span class="w-9 h-9 rounded-full ${idx % 2 === 0 ? 'bg-[#172b75] text-white' : 'bg-[#fff1f2] text-[#ea384c] border border-[#fecdd3]'} font-bold text-xs flex items-center justify-center shrink-0">
+                                        ${esc(initials(item.author))}
+                                    </span>
+                                    <div class="min-w-0">
+                                        <p class="font-bold text-slate-900 text-sm truncate">${esc(item.author)}</p>
+                                        <p class="text-xs text-slate-500 truncate">${esc(item.service || item.location || 'Verified Client')}</p>
+                                    </div>
+                                </div>
+                                ${item.timeAgo ? `<span class="text-[11px] text-slate-400 shrink-0">${esc(item.timeAgo)}</span>` : ''}
+                            </div>
+                        </article>
+                    `).join('')}
+                </div>
+
+                <!-- Show More Reviews & View All on Google Maps Controls -->
+                <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+                    ${remainingCount > 0 ? `
+                        <button type="button" id="yrsToggleMoreReviewsBtn" class="btn-primary">
+                            <span>${showAllReviews ? 'Show Less Reviews' : `Show More Reviews (+${remainingCount})`}</span>
+                            <i class="fas ${showAllReviews ? 'fa-chevron-up' : 'fa-chevron-down'} text-xs"></i>
+                        </button>
+                    ` : ''}
+                    <a href="${esc(mapsUrl)}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-slate-300 hover:border-[#172b75] text-sm font-semibold text-[#172b75] transition">
+                        ${googleGIcon}
+                        <span>Read All ${esc(cfg.totalReviews || 51)} Reviews on Google Maps</span>
+                        <i class="fas fa-arrow-up-right-from-square text-xs opacity-75"></i>
+                    </a>
+                </div>
+            `;
+
+            const toggleBtn = document.getElementById('yrsToggleMoreReviewsBtn');
+            if (toggleBtn) {
+                toggleBtn.addEventListener('click', () => {
+                    showAllReviews = !showAllReviews;
+                    renderReviewsView();
+                    if (!showAllReviews) {
+                        const sec = document.getElementById('googleReviewsSection');
+                        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            }
+        };
+
+        renderReviewsView();
     }
 
-    /* Blog Posts Grid */
+        /* Blog Posts Grid */
     const postGrid = $('#postGrid');
     const postChips = $('#chips');
     if (postGrid && D.POSTS) {

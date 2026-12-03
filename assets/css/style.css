@@ -932,9 +932,6 @@ footer li,
     transition: transform 0.22s ease, color 0.22s ease;
 }
 
-.toast { transform: translateY(130%); transition: transform 0.28s ease; }
-.toast.show { transform: translateY(0); }
-
 :focus-visible {
     outline: 2.5px solid var(--contrast);
     outline-offset: 2px;
@@ -1632,13 +1629,13 @@ h1, h2, h3, .hero-headline, .section-headline, .card-headline {
 }
 
 
-/* ==================== YRS INFOTECH SMOOTH LOGO FORMATION SPLASH SCREEN ==================== */
+/* ==================== YRS INFOTECH FAST & SMOOTH LOGO FORMATION SPLASH SCREEN ==================== */
 .yrs-splash {
-    --splash-rate: 0.78;
+    --splash-rate: 1;
     position: fixed;
     inset: 0;
     z-index: 9999;
-    background: radial-gradient(circle at 50% 42%, #ffffff 0%, #f8faff 58%, #eef2ff 100%);
+    background: radial-gradient(circle at 50% 44%, #ffffff 0%, #f8faff 58%, #eef2ff 100%);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1649,17 +1646,13 @@ h1, h2, h3, .hero-headline, .section-headline, .card-headline {
                 visibility 0.45s ease;
 }
 
-.yrs-splash.is-repeat {
-    --splash-rate: 0.56;
-}
-
-/* Subtle architectural grid + soft corner brand glows so the white canvas feels composed, never empty */
+/* Subtle architectural grid + soft corner brand glows */
 .yrs-splash-backdrop {
     position: absolute;
     inset: 0;
     pointer-events: none;
     overflow: hidden;
-    transition: opacity 0.45s ease;
+    transition: opacity 0.4s ease;
 }
 
 .yrs-splash-grid {
@@ -1704,6 +1697,26 @@ h1, h2, h3, .hero-headline, .section-headline, .card-headline {
     background: rgba(234, 157, 22, 0.11);
 }
 
+/* Subtle halo behind the emblem */
+.yrs-splash-halo {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(35, 44, 125, 0.13) 0%, rgba(234, 157, 22, 0.08) 42%, transparent 72%);
+    transform: scale(0.55);
+    opacity: 0;
+    pointer-events: none;
+    animation: yrsRiserHalo 2.15s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
+}
+
+@keyframes yrsRiserHalo {
+    0%   { opacity: 0; transform: scale(0.55); }
+    70%  { opacity: 0.8; transform: scale(1.1); }
+    85%  { opacity: 1; transform: scale(1.22); }
+    100% { opacity: 0; transform: scale(1.36); }
+}
+
 /* Subtle architectural corner framing brackets */
 .yrs-splash-corner {
     position: absolute;
@@ -1734,86 +1747,86 @@ h1, h2, h3, .hero-headline, .section-headline, .card-headline {
     width: auto;
     display: block;
     overflow: visible;
-    filter: drop-shadow(0 12px 28px rgba(35, 44, 125, 0.08));
+    filter: drop-shadow(0 14px 32px rgba(35, 44, 125, 0.09));
 }
 
 @media (min-width: 640px) {
     .yrs-logo-formation-svg {
-        height: 106px;
+        height: 108px;
     }
 }
 
-/* Scene 1: Geometric outline trace */
+/* Phase 1 (0.04s -> 0.92s): Geometric outline trace */
 .yrs-guide-outline {
     fill: none;
-    stroke-width: 1.5;
+    stroke-width: 1.6;
     stroke-linecap: round;
     stroke-linejoin: round;
     stroke-dasharray: 920;
     stroke-dashoffset: 920;
     opacity: 0;
-    animation: yrsGuideDraw calc(0.95s * var(--splash-rate)) cubic-bezier(0.25, 1, 0.5, 1) calc(0.04s * var(--splash-rate)) forwards,
-               yrsGuideFade calc(0.45s * var(--splash-rate)) ease calc(1.05s * var(--splash-rate)) forwards;
+    animation: yrsGuideDraw 0.85s cubic-bezier(0.32, 0, 0.2, 1) 0.04s forwards,
+               yrsGuideFade 0.35s ease 0.92s forwards;
 }
 
 @keyframes yrsGuideDraw {
     0%   { opacity: 0.45; stroke-dashoffset: 920; }
-    100% { opacity: 0.35; stroke-dashoffset: 0; }
+    100% { opacity: 0.38; stroke-dashoffset: 0; }
 }
 
 @keyframes yrsGuideFade {
     to { opacity: 0; }
 }
 
-/* Scene 2: Three-Colour Bevel Assembly */
+/* Phase 1-2 (0.22s -> 1.48s): Three-Colour Bevel Assembly */
 .yrs-part-red {
     opacity: 0;
     will-change: transform, opacity;
-    animation: yrsPartRedIn calc(0.88s * var(--splash-rate)) cubic-bezier(0.22, 1, 0.36, 1) calc(0.20s * var(--splash-rate)) forwards;
+    animation: yrsPartRedIn 0.80s cubic-bezier(0.22, 1, 0.36, 1) 0.22s forwards;
 }
 
 .yrs-part-blue {
     opacity: 0;
     will-change: transform, opacity;
-    animation: yrsPartBlueIn calc(0.88s * var(--splash-rate)) cubic-bezier(0.22, 1, 0.36, 1) calc(0.40s * var(--splash-rate)) forwards;
+    animation: yrsPartBlueIn 0.80s cubic-bezier(0.22, 1, 0.36, 1) 0.42s forwards;
 }
 
 .yrs-part-gold {
     opacity: 0;
     will-change: transform, opacity;
-    animation: yrsPartGoldIn calc(0.88s * var(--splash-rate)) cubic-bezier(0.22, 1, 0.36, 1) calc(0.60s * var(--splash-rate)) forwards;
+    animation: yrsPartGoldIn 0.80s cubic-bezier(0.22, 1, 0.36, 1) 0.62s forwards;
 }
 
 @keyframes yrsPartRedIn {
-    0%   { opacity: 0; transform: translate3d(0px, -34px, 0); }
+    0%   { opacity: 0; transform: translate3d(0px, -38px, 0); }
     100% { opacity: 1; transform: translate3d(0px, 0px, 0); }
 }
 
 @keyframes yrsPartBlueIn {
-    0%   { opacity: 0; transform: translate3d(-30px, 26px, 0); }
+    0%   { opacity: 0; transform: translate3d(-34px, 30px, 0); }
     100% { opacity: 1; transform: translate3d(0px, 0px, 0); }
 }
 
 @keyframes yrsPartGoldIn {
-    0%   { opacity: 0; transform: translate3d(30px, 26px, 0); }
+    0%   { opacity: 0; transform: translate3d(34px, 30px, 0); }
     100% { opacity: 1; transform: translate3d(0px, 0px, 0); }
 }
 
-/* Scene 3: Red 'YRS' Lettering Smooth Left-to-Right Wipe + Soft Sheen */
+/* Phase 2 (1.12s -> 2.08s): Red 'YRS' & Navy 'Infotech' Wordmark Sweep + Specular Impact Sheen */
 .yrs-part-yrs {
     opacity: 0;
     clip-path: inset(0 100% 0 0);
     -webkit-clip-path: inset(0 100% 0 0);
-    animation: yrsMaskReveal calc(0.72s * var(--splash-rate)) cubic-bezier(0.22, 1, 0.36, 1) calc(1.18s * var(--splash-rate)) forwards,
-               yrsSettleGlow calc(0.7s * var(--splash-rate)) ease calc(1.70s * var(--splash-rate)) forwards;
+    animation: yrsMaskReveal 0.60s cubic-bezier(0.22, 1, 0.36, 1) 1.12s forwards,
+               yrsWhooshImpactGlow 0.55s ease 1.72s forwards;
 }
 
-/* Scene 4: Navy-Blue 'Infotech' Lettering Smooth Left-to-Right Wipe */
 .yrs-part-infotech {
     opacity: 0;
     clip-path: inset(0 100% 0 0);
     -webkit-clip-path: inset(0 100% 0 0);
-    animation: yrsMaskReveal calc(0.82s * var(--splash-rate)) cubic-bezier(0.22, 1, 0.36, 1) calc(1.62s * var(--splash-rate)) forwards;
+    animation: yrsMaskReveal 0.68s cubic-bezier(0.22, 1, 0.36, 1) 1.38s forwards,
+               yrsWhooshImpactGlow 0.55s ease 1.78s forwards;
 }
 
 @keyframes yrsMaskReveal {
@@ -1829,13 +1842,13 @@ h1, h2, h3, .hero-headline, .section-headline, .card-headline {
     }
 }
 
-@keyframes yrsSettleGlow {
+@keyframes yrsWhooshImpactGlow {
     0%   { filter: brightness(1); }
-    45%  { filter: brightness(1.12); }
+    45%  { filter: brightness(1.16) drop-shadow(0 0 14px rgba(234, 157, 22, 0.28)); }
     100% { filter: brightness(1); }
 }
 
-/* Minimalist Footer Studio Label & Short Segmented Loading Dashline */
+/* Minimalist Footer Studio Label & Sleek Continuous Hairline synced to 2.15s reveal */
 .yrs-splash-footer {
     position: relative;
     z-index: 2;
@@ -1855,7 +1868,7 @@ h1, h2, h3, .hero-headline, .section-headline, .card-headline {
     letter-spacing: 0.18em;
     text-transform: uppercase;
     color: rgba(35, 44, 125, 0.72);
-    animation: yrsCaptionFade calc(0.6s * var(--splash-rate)) ease calc(0.35s * var(--splash-rate)) both;
+    animation: yrsCaptionFade 0.50s ease 0.20s both;
 }
 
 @keyframes yrsCaptionFade {
@@ -1863,9 +1876,8 @@ h1, h2, h3, .hero-headline, .section-headline, .card-headline {
     to   { opacity: 1; transform: translateY(0); }
 }
 
-/* Sleek Continuous Hairline Progress Bar */
 .yrs-splash-line-track {
-    width: 148px;
+    width: 172px;
     height: 2.5px;
     border-radius: 9999px;
     background-color: rgba(35, 44, 125, 0.12);
@@ -1880,7 +1892,7 @@ h1, h2, h3, .hero-headline, .section-headline, .card-headline {
     background: linear-gradient(90deg, #e5231b 0%, #232c7d 52%, #ea9d16 100%);
     transform: scaleX(0);
     transform-origin: left center;
-    animation: yrsLineSweep calc(2.15s * var(--splash-rate)) cubic-bezier(0.22, 1, 0.36, 1) calc(0.10s * var(--splash-rate)) forwards;
+    animation: yrsLineSweep 2.10s cubic-bezier(0.25, 1, 0.35, 1) 0.05s forwards;
 }
 
 @keyframes yrsLineSweep {
@@ -1888,7 +1900,7 @@ h1, h2, h3, .hero-headline, .section-headline, .card-headline {
     100% { transform: scaleX(1); }
 }
 
-/* Scene 5: Backdrop & dashline dissolve smoothly as logo glides directly into #siteHeader .brand-logo */
+/* Phase 3 (2.25s -> 2.88s): Backdrop dissolves smoothly as logo glides directly into #siteHeader .brand-logo */
 .yrs-splash.is-docking {
     background: transparent;
     background-color: rgba(255, 255, 255, 0);
@@ -1914,6 +1926,7 @@ h1, h2, h3, .hero-headline, .section-headline, .card-headline {
 @media (prefers-reduced-motion: reduce) {
     .yrs-splash,
     .yrs-splash-stage,
+    .yrs-splash-halo,
     .yrs-guide-outline,
     .yrs-part-red,
     .yrs-part-blue,
@@ -1929,7 +1942,8 @@ h1, h2, h3, .hero-headline, .section-headline, .card-headline {
         clip-path: none !important;
         -webkit-clip-path: none !important;
     }
-    .yrs-guide-outline {
+    .yrs-guide-outline,
+    .yrs-splash-halo {
         opacity: 0 !important;
     }
 }

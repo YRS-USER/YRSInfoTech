@@ -245,26 +245,117 @@ window.YRS_DATA = {
         }
     ],
 
+    GOOGLE_REVIEWS_CONFIG: {
+        businessName: 'YRS infotech - Head Office',
+        location: 'West Mambalam, Chennai',
+        rating: '5.0',
+        totalReviews: 51,
+        placeId: 'ChIJgW6fUKBnUjoRGTceVf78t2g',
+        sociableKitEmbedId: '25733476',
+        // Official Google Maps Place URL with Place ID (opens YRS Infotech listing & Reviews directly without 404)
+        googleMapsReviewsUrl: 'https://www.google.com/maps/place/YRS+infotech+-+Head+Office/@13.0278802,80.2181884,17z/data=!4m8!3m7!1s0x3a5267a0509f6e81:0x687ffcfe551e37e9!8m2!3d13.0278802!4d80.2181884!9m1!1b1!16s%2Fg%2F11j4ldmx9b?entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D',
+        googleWriteReviewUrl: 'https://www.google.com/maps/place/YRS+infotech+-+Head+Office/@13.0278802,80.2181884,17z/data=!4m8!3m7!1s0x3a5267a0509f6e81:0x687ffcfe551e37e9!8m2!3d13.0278802!4d80.2181884!9m1!1b1!16s%2Fg%2F11j4ldmx9b?entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D'
+    },
+
     TESTIMONIALS: [
         {
-            quote: '“Referred website design. Good handling and kind service, super.”',
-            author: 'Ruban, GenGreen',
-            location: 'Tamil Nadu'
+            quote: '“This YRS TEAM DONE A GOOD JOB FOR MY BUSINESS TO NEXT STEP..TODAY I GOT SO MUCH BUSINESS CALLS THROUGH GOOGLE BECU OF THIS YRS TEAM..THANK U SO MUCH TEAM ESPECIALLY MURUGESAN AND NISHANT..THEY HELP ME ALOT FOR THIS...WIL CONTINUE THE SAME.”',
+            author: 'Surya mani',
+            service: 'Google Business & Lead Generation',
+            rating: 5,
+            timeAgo: '1 year ago',
+            location: 'Chennai, Tamil Nadu'
         },
         {
-            quote: '“They have done a good job creating and managing our website and digital marketing. The creative work is fantastic and we received wonderful feedback.”',
+            quote: '“They have done a good job creating and managing our website and digital marketing! The creative work is fantastic, and we have received wonderful feedback.”',
             author: 'Celestique Salon & Lounge',
+            service: 'Website & Digital Marketing',
+            rating: 5,
+            timeAgo: '1 year ago',
+            location: 'Chennai, Tamil Nadu',
+            ownerReply: 'Thank you for your wonderful feedback! We’re glad you loved our website and digital marketing services, and it’s great to hear that the creative work is being appreciated.'
+        },
+        {
+            quote: '“Had a great experience with YRS Infotech and Mr. Murugesan! Got my laptop at a great price, and he’s always been super helpful whenever I needed support. He runs a business, but the way he prioritizes customer satisfaction makes it feel truly personal.”',
+            author: 'Mohammed Shaameer',
+            service: 'Local Guide · 11 reviews',
+            rating: 5,
+            timeAgo: '1 year ago',
+            location: 'Chennai, Tamil Nadu',
+            ownerReply: 'We’re always here whenever you need assistance, and we look forward to serving you again. Thanks for choosing YRS Infotech!'
+        },
+        {
+            quote: '“I recently worked with YRS INFOTECH for both digital marketing and web solutions—they understood my business goals clearly and delivered great results.”',
+            author: 'Bharkavi Balaji',
+            service: 'Digital Marketing & Web',
+            rating: 5,
+            timeAgo: '1 year ago',
+            location: 'Chennai, Tamil Nadu',
+            ownerReply: 'Thankoo'
+        },
+        {
+            quote: '“Referred website design. Good handling and kind service, super.”',
+            author: 'Ruban GenGreen',
+            service: 'Website Design',
+            rating: 5,
+            timeAgo: '1 year ago',
             location: 'Tamil Nadu'
         },
         {
             quote: '“I am amazed with their efficiency and dedication. Murugesan and Nishant were simply amazing.”',
             author: 'Kanaeswary Isaac',
+            service: 'Brand & SEO Strategy',
+            rating: 5,
+            timeAgo: 'Verified Client',
             location: 'Tamil Nadu'
         },
         {
             quote: '“YRS Infotech is doing great work on the website for my company. Thanks to Mr. Murugesh, keep up the good work.”',
             author: 'Baskaran M',
+            service: 'Corporate Website',
+            rating: 5,
+            timeAgo: 'Verified Client',
             location: 'Tamil Nadu'
+        },
+        {
+            quote: '“Good service and good conversation.”',
+            author: 'pawan betala',
+            service: 'Google Verified Review',
+            rating: 5,
+            timeAgo: '2 months ago',
+            location: 'Chennai, Tamil Nadu'
+        },
+        {
+            quote: '“Excellent Service & support.”',
+            author: 'Edward Martin',
+            service: 'Google Verified Review',
+            rating: 5,
+            timeAgo: '1 year ago',
+            location: 'Chennai, Tamil Nadu'
+        },
+        {
+            quote: '“Very very super dubber.”',
+            author: 'S Murugan',
+            service: 'Google Verified Review',
+            rating: 5,
+            timeAgo: '1 year ago',
+            location: 'Chennai, Tamil Nadu'
+        },
+        {
+            quote: '“Good job.”',
+            author: 'Kathiravan D',
+            service: 'Google Verified Review',
+            rating: 5,
+            timeAgo: '1 year ago',
+            location: 'Chennai, Tamil Nadu'
+        },
+        {
+            quote: '“5-star rated service and reliable support from the YRS Infotech Chennai team.”',
+            author: 'KANNAN',
+            service: 'Google Verified Review',
+            rating: 5,
+            timeAgo: '2 years ago',
+            location: 'Chennai, Tamil Nadu'
         }
     ],
 

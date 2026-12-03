@@ -1,7 +1,70 @@
 (function () {
-    // Premium Brand Identity Splash Animation (Homepage Only — Never Plays When Switching Pages)
-    const isHomePage = (document.body && document.body.dataset.page === 'home');
-    if (isHomePage && !document.getElementById('yrsSplash')) {
+    // Brand Intro Audio Controller (`assets/audio/yrs-infotech-brand-intro.mp3`)
+    // Plays at 1.15x rate so the riser + whoosh crest + tail align seamlessly with the 4.15s reveal -> 0.80s navbar dock.
+    let introAudio = null;
+    let fadeTimer = null;
+    let fadeStartTimer = null;
+
+    const getIntroAudio = () => {
+        if (!introAudio) {
+            introAudio = new Audio('assets/audio/yrs-infotech-brand-intro.mp3');
+            introAudio.preload = 'auto';
+            introAudio.playsInline = true;
+        }
+        return introAudio;
+    };
+
+    const stopIntroAudioImmediate = () => {
+        if (fadeStartTimer) {
+            clearTimeout(fadeStartTimer);
+            fadeStartTimer = null;
+        }
+        if (fadeTimer) {
+            clearInterval(fadeTimer);
+            fadeTimer = null;
+        }
+        if (introAudio) {
+            introAudio.pause();
+            introAudio.currentTime = 0;
+        }
+    };
+
+    window.playYrsSplashSound = async function () {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+        const audio = getIntroAudio();
+        if (!audio) return false;
+
+        stopIntroAudioImmediate();
+
+        try {
+            audio.playbackRate = 1.65;
+            audio.volume = 0.90;
+            const p = audio.play();
+            if (p !== undefined) await p;
+
+            // Fade out smoothly across the final navbar docking tail (4.05s -> 4.95s)
+            fadeStartTimer = setTimeout(() => {
+                if (!audio || audio.paused) return;
+                fadeTimer = setInterval(() => {
+                    if (audio.volume > 0.05) {
+                        audio.volume = Math.max(0, audio.volume - 0.05);
+                    } else {
+                        stopIntroAudioImmediate();
+                    }
+                }, 50);
+            }, 2150);
+
+            return true;
+        } catch (_) {
+            return false;
+        }
+    };
+
+    // Premium Brand Identity Splash Animation (Runs on Homepage Load, Browser Reload, and Brand Replay)
+    const runHomeSplash = () => {
+        const existing = document.getElementById('yrsSplash');
+        if (existing) existing.remove();
+
         const splash = document.createElement('div');
         splash.id = 'yrsSplash';
         splash.className = 'yrs-splash';
@@ -13,6 +76,7 @@
                 <div class="yrs-splash-orb yrs-splash-orb-blue"></div>
                 <div class="yrs-splash-orb yrs-splash-orb-red"></div>
                 <div class="yrs-splash-orb yrs-splash-orb-gold"></div>
+                <div class="yrs-splash-halo"></div>
                 <span class="yrs-splash-corner tl"></span>
                 <span class="yrs-splash-corner tr"></span>
                 <span class="yrs-splash-corner bl"></span>
@@ -70,7 +134,7 @@
 
             <!-- Subtle Studio Caption & Sleek Continuous Hairline -->
             <div class="yrs-splash-footer" aria-hidden="true">
-                <p class="yrs-splash-caption">Chennai · Digital Growth Studio</p>
+                <p class="yrs-splash-caption">Your Digital Growth Studio</p>
                 <div class="yrs-splash-line-track">
                     <div class="yrs-splash-line-fill"></div>
                 </div>
@@ -98,7 +162,7 @@
             splash.remove();
         };
 
-        // Scene 5: Hold completed logo briefly, then scale & glide cleanly into #siteHeader .brand-logo
+        // Scene 5: Hold completed logo briefly (4.15s), then scale & glide cleanly (0.80s) into #siteHeader .brand-logo
         const dockLogoIntoHeader = () => {
             if (startedDock || finished) return;
             startedDock = true;
@@ -131,14 +195,14 @@
                                 { transform: `translate3d(${dx}px, ${dy}px, 0) scale(${scale})` }
                             ],
                             {
-                                duration: 680,
+                                duration: 620,
                                 easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
                                 fill: 'forwards'
                             }
                         );
 
                         anim.onfinish = revealHeaderLogoAndCleanup;
-                        setTimeout(revealHeaderLogoAndCleanup, 740);
+                        setTimeout(revealHeaderLogoAndCleanup, 680);
                         return;
                     }
                 }
@@ -157,9 +221,33 @@
             }, { once: true });
         }
 
+        // Play riser-whoosh audio on load/reload; silently unlock on first interaction if browser blocks unmuted autoplay
+        const unlockSplashSound = () => {
+            if (document.getElementById('yrsSplash')) {
+                window.playYrsSplashSound();
+            }
+            window.removeEventListener('pointerdown', unlockSplashSound);
+            window.removeEventListener('keydown', unlockSplashSound);
+        };
+
+        window.playYrsSplashSound().then(played => {
+            if (!played && document.getElementById('yrsSplash')) {
+                window.addEventListener('pointerdown', unlockSplashSound, { once: true, passive: true });
+                window.addEventListener('keydown', unlockSplashSound, { once: true });
+            }
+        });
+
         // Reliable fallback if an external asset stalls
-        setTimeout(dockLogoIntoHeader, dockDelay + 800);
-        splash.addEventListener('click', dockLogoIntoHeader);
+        setTimeout(dockLogoIntoHeader, dockDelay + 1000);
+    };
+
+    window.replayYrsSplashWithSound = () => {
+        runHomeSplash();
+    };
+
+    const isHomePage = (document.body && document.body.dataset.page === 'home');
+    if (isHomePage) {
+        runHomeSplash();
     }
 })();
 
@@ -174,7 +262,7 @@
         headerMount.innerHTML = `
         <header id="siteHeader" class="topbar">
             <div class="container-yrs h-[90px] flex justify-between items-center">
-                <a href="index.html" class="flex items-center gap-3" aria-label="YRS Infotech home">
+                <a href="index.html" id="yrsHeaderBrandLink" class="flex items-center gap-3" aria-label="YRS Infotech home">
                     <img src="assets/img/logo/yrs-infotech-chennai-logo.svg"
                          onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20650%20220%22%20width%3D%22650%22%20height%3D%22220%22%20fill%3D%22none%22%3E%0A%20%20%3C%21--%20Exact%20Beveled%203-Color%20Inverted%20Triangle%20Emblem%20matching%20YRS%20Infotech%20brand%20mark%20--%3E%0A%20%20%3Cg%20transform%3D%22translate%288%2C%208%29%20scale%280.60%29%22%3E%0A%20%20%20%20%3C%21--%20Top%20Red%20Bevel%20Trapezoid%20--%3E%0A%20%20%20%20%3Cpolygon%20points%3D%220%2C0%20380%2C0%20297%2C48%2083%2C48%22%20fill%3D%22%23e5231b%22/%3E%0A%20%20%20%20%3C%21--%20Left%20Navy%20Blue%20Bevel%20Trapezoid%20--%3E%0A%20%20%20%20%3Cpolygon%20points%3D%220%2C0%2083%2C48%20190%2C233%20190%2C329%22%20fill%3D%22%23232c7d%22/%3E%0A%20%20%20%20%3C%21--%20Right%20Amber-Gold%20Bevel%20Trapezoid%20%28Upper%20segment%20above%20YRS%29%20--%3E%0A%20%20%20%20%3Cpolygon%20points%3D%22380%2C0%20297%2C48%20274%2C88%20329%2C88%22%20fill%3D%22%23ea9d16%22/%3E%0A%20%20%20%20%3C%21--%20Right%20Amber-Gold%20Bevel%20Trapezoid%20%28Lower%20segment%20below%20YRS%29%20--%3E%0A%20%20%20%20%3Cpolygon%20points%3D%22212%2C195%20267%2C195%20190%2C329%20190%2C233%22%20fill%3D%22%23ea9d16%22/%3E%0A%20%20%20%20%3C%21--%20Bold%20Red%20YRS%20Breaking%20Through%20Right%20Edge%20--%3E%0A%20%20%20%20%3Ctext%20x%3D%22128%22%20y%3D%22186%22%20font-family%3D%22Arial%20Black%2C%20%27Plus%20Jakarta%20Sans%27%2C%20Impact%2C%20sans-serif%22%20font-weight%3D%22900%22%20font-size%3D%22132%22%20letter-spacing%3D%22-3%22%20fill%3D%22%23e5231b%22%3EYRS%3C/text%3E%0A%20%20%3C/g%3E%0A%20%20%3C%21--%20Navy%20Blue%20%27Infotech%27%20Wordmark%20beside%20emblem%20--%3E%0A%20%20%3Ctext%20x%3D%22284%22%20y%3D%22130%22%20font-family%3D%22%27Plus%20Jakarta%20Sans%27%2C%20Arial%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2268%22%20letter-spacing%3D%22-1.5%22%20fill%3D%22%23232c7d%22%3EInfotech%3C/text%3E%0A%3C/svg%3E';"
                          alt="YRS Infotech" class="brand-logo">
@@ -215,6 +303,17 @@
                 <a href="contact.html" class="${mobCls('contact')}"><span>Contact</span><span class="text-xs opacity-75">→</span></a>
             </nav>
         </aside>`;
+
+        const brandLink = document.getElementById('yrsHeaderBrandLink');
+        if (brandLink) {
+            brandLink.addEventListener('click', (e) => {
+                if (document.body && document.body.dataset.page === 'home' && typeof window.replayYrsSplashWithSound === 'function') {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    window.replayYrsSplashWithSound();
+                }
+            });
+        }
     }
 
     const footerMount = document.getElementById('siteFooterMount');
@@ -373,16 +472,7 @@
             </div>
         </div>
 
-        <!-- TOAST NOTIFICATION -->
-        <div id="toast" class="toast fixed bottom-6 right-6 z-[70] bg-[#172b75] text-white px-5 py-3.5 rounded-xl shadow-xl flex items-center gap-3 max-w-sm" role="status" aria-live="polite">
-            <div class="w-8 h-8 rounded-lg bg-[#ea384c] text-white flex items-center justify-center flex-shrink-0">
-                <i class="fas fa-check text-sm"></i>
-            </div>
-            <div>
-                <p class="font-bold text-sm text-white" id="tt"></p>
-                <p class="text-xs text-slate-200" id="tb"></p>
-            </div>
-        </div>`;
+        `;
     }
 
 })();
